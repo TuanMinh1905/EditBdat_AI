@@ -134,7 +134,7 @@
     <!-- Create Tab -->
     <main class="main-content" id="tab-create">
       <!-- Left Panel: Media Files -->
-      <section class="panel media-panel">
+      <section class="panel media-panel" data-rule-container="create-media">
         <div class="panel-header">
           <h2>📁 Media Files</h2>
           <button class="btn-icon" id="btn-add-files" title="Thêm files">
@@ -172,7 +172,7 @@
       <div class="split-resizer" data-tab-key="create" title="Kéo để phóng to / thu nhỏ (Nhấp đúp để đặt lại)"></div>
 
       <!-- Right Panel: Prompt & Output -->
-      <section class="panel prompt-panel">
+      <section class="panel prompt-panel" data-rule-container="create-prompt">
         <div class="panel-header">
           <h2>✨ Mô tả hiệu ứng</h2>
         </div>
@@ -328,7 +328,7 @@
         <div class="splitter-left">
 
           <!-- Video Input -->
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="sp-video-input">
             <div class="sp-card-header">
               <span>🎬 Video nguồn</span>
             </div>
@@ -346,7 +346,7 @@
           </div>
 
           <!-- Thông tin clip -->
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="sp-classify">
             <div class="sp-card-header">
               <span>🏷️ Phân loại clip</span>
             </div>
@@ -401,7 +401,7 @@
           </div>
 
           <!-- Thư mục output -->
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="sp-output-dir">
             <div class="sp-card-header"><span>📁 Thư mục lưu clip</span></div>
             <div class="sp-video-row">
               <input type="text" id="sp-output-dir" class="sp-path-input" placeholder="Chọn thư mục lưu..." readonly />
@@ -414,7 +414,7 @@
           </div>
 
           <!-- Ngưỡng cắt -->
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="sp-threshold">
             <div class="sp-card-header">
               <span>⚙️ Ngưỡng scene detect</span>
               <span class="sp-threshold-val" id="sp-threshold-val">0.10</span>
@@ -491,7 +491,7 @@
           </div>
 
           <!-- Catalog viewer -->
-          <div class="sp-card sp-catalog-card" id="sp-catalog-card" style="display:none;">
+          <div class="sp-card sp-catalog-card" id="sp-catalog-card" style="display:none;" data-rule-container="sp-catalog">
             <div class="sp-card-header">
               <span>📋 Catalog clips</span>
               <span class="sp-badge" id="sp-catalog-count">0 clips</span>
@@ -519,7 +519,7 @@
           </div>
 
           <!-- Log -->
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="sp-log">
             <div class="sp-card-header log-toggle-header" id="sp-log-toggle">
               <span>📋 Log</span>
               <svg class="log-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -542,7 +542,7 @@
 
         <!-- ===== CỘT TRÁI: INPUT FILES ===== -->
         <div class="pgen-left">
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="pg-inputs-csv">
             <div class="sp-card-header"><span>📋 1. CSV Timeline</span></div>
             <div class="sp-video-row">
               <input type="text" id="pg-timeline-csv" class="sp-path-input" placeholder="1_CSV_Timeline.csv..."
@@ -605,7 +605,7 @@
             </div>
           </div>
 
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="pg-inputs-media">
             <div class="sp-card-header"><span>📁 6. Thư mục Source Element</span></div>
             <div class="sp-video-row">
               <input type="text" id="pg-source-root" class="sp-path-input" placeholder="D:\Edit SofaZone\02_Kho_Source\02_Clip_Da_Cat..."
@@ -631,7 +631,7 @@
             </div>
           </div>
 
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="pg-inputs-design">
             <div class="sp-card-header"><span>🎨 8. Thư mục Element (tùy chọn)</span></div>
             <div class="sp-video-row">
               <input type="text" id="pg-element-dir" class="sp-path-input"
@@ -664,7 +664,7 @@
               style="width:100%;box-sizing:border-box;" />
           </div>
 
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="pg-inputs-anim">
             <div class="sp-card-header"><span>🎬 10. Animation</span></div>
             <label
               style="display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer;font-size:13px;color:#e2e8f0;">
@@ -676,7 +676,7 @@
               fade in/out 10 frames trên V3. Transitions: Cross Dissolve + Dip to Black.</p>
           </div>
 
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="pg-inputs-sound">
             <div class="sp-card-header"><span>🎵 11. Thư mục Sounds (Background / SFX)</span></div>
             <div class="sp-video-row">
               <input type="text" id="pg-sound-root" class="sp-path-input" readonly aria-label="Thư mục Sounds" />
@@ -707,7 +707,7 @@
         <div class="pgen-right">
 
           <!-- Checklist trạng thái input -->
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="pg-status">
             <div class="sp-card-header"><span>✅ Trạng thái input</span></div>
             <div class="pgen-checklist" id="pg-checklist">
               <div class="pgen-check" id="pgc-timeline">⬜ CSV Timeline</div>
@@ -743,7 +743,7 @@
           </div>
 
           <!-- Cảnh báo thiếu source -->
-          <div class="sp-card" id="pg-missing-card" style="display:none;">
+          <div class="sp-card" id="pg-missing-card" style="display:none;" data-rule-container="pg-missing">
             <div class="sp-card-header">
               <span>⚠️ Thiếu source</span>
               <span class="sp-badge" id="pg-missing-count" style="background:#f59e0b;">0</span>
@@ -755,7 +755,7 @@
           </div>
 
           <!-- Log -->
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="pg-log">
             <div class="sp-card-header log-toggle-header" id="pg-log-toggle">
               <span>📋 Log</span>
               <svg class="log-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -777,7 +777,7 @@
       <div class="settings-container">
         <h2>⚙️ Cài đặt</h2>
 
-        <div class="settings-group">
+        <div class="settings-group" data-rule-container="settings-api">
           <h3>🔑 API AI — Gemini và OpenAI</h3>
           <div class="setting-item">
             <div class="api-key-label-row"><label for="setting-api-key">Gemini API Key 1 — ưu tiên</label><label class="key-use-toggle"><input type="checkbox" id="setting-key-1-enabled" checked> Sử dụng</label></div>
@@ -876,7 +876,7 @@
           </div>
         </div>
 
-        <div class="settings-group">
+        <div class="settings-group" data-rule-container="settings-ae">
           <h3>🎨 After Effects</h3>
           <div class="setting-item">
             <label for="setting-ae-path">Đường dẫn AfterFX.exe</label>
@@ -892,7 +892,7 @@
           </div>
         </div>
 
-        <div class="settings-group">
+        <div class="settings-group" data-rule-container="settings-output">
           <h3>📁 Output</h3>
           <div class="setting-item">
             <label for="setting-output-dir">Thư mục xuất file</label>
@@ -908,7 +908,7 @@
           </div>
         </div>
 
-        <div class="settings-group">
+        <div class="settings-group" data-rule-container="settings-comp">
           <h3>🎬 Composition mặc định</h3>
           <div class="setting-row">
             <div class="setting-item compact">
@@ -952,7 +952,7 @@
         </div>
 
         <!-- NAMING CONVENTION -->
-        <div class="rules-card">
+        <div class="rules-card" data-rule-container="rules-naming">
           <div class="rules-card-header">🎬 Quy tắc đặt tên Clip (Tool B → catalog.csv)</div>
           <div class="rules-card-body">
             <div class="rules-format-box">
@@ -1013,7 +1013,7 @@
 
         <!-- VALID LOAI, VALID ELEMENT & VALID ANIMATION (3 container song song có thể kéo rộng / dài) -->
         <div class="rules-cls-split" id="rules-cls-split">
-          <div class="rules-card rules-cls-left">
+          <div class="rules-card rules-cls-left" data-rule-container="rules-cls-source">
             <div class="rules-card-header">📂 1. Danh sách Phân loại Source (VALID_LOAI — Track V1/V2)</div>
             <div class="rules-card-body">
               <div class="rules-loai-grid" id="rules-loai-grid">
@@ -1024,7 +1024,7 @@
 
           <div class="split-resizer inner-split-resizer" data-tab-key="rules-cls-inner-1" data-min-w="190" title="Kéo trái/phải để chỉnh độ rộng giữa khung Source và Lớp phủ Design (Nhấp đúp để đặt lại)"></div>
 
-          <div class="rules-card rules-cls-mid">
+          <div class="rules-card rules-cls-mid" data-rule-container="rules-cls-element">
             <div class="rules-card-header">🖼️ 2. Danh sách Lớp phủ Design (element — Track V3/V4)</div>
             <div class="rules-card-body">
               <div class="rules-loai-grid" id="rules-el-grid">
@@ -1035,7 +1035,7 @@
 
           <div class="split-resizer inner-split-resizer" data-tab-key="rules-cls-inner-2" data-min-w="190" title="Kéo trái/phải để chỉnh độ rộng giữa khung Lớp phủ Design và Animation (Nhấp đúp để đặt lại)"></div>
 
-          <div class="rules-card rules-cls-right">
+          <div class="rules-card rules-cls-right" data-rule-container="rules-cls-anim">
             <div class="rules-card-header">🎬 3. Danh sách Animation (anim — Chuyển động Keyframe)</div>
             <div class="rules-card-body">
               <div class="rules-loai-grid" id="rules-anim-grid">
@@ -1046,7 +1046,7 @@
 
           <div class="split-resizer inner-split-resizer" data-tab-key="rules-cls-inner-3" data-min-w="190" title="Kéo trái/phải để chỉnh độ rộng giữa khung Animation và Sound nền (Nhấp đúp để đặt lại)"></div>
 
-          <div class="rules-card rules-cls-bgm">
+          <div class="rules-card rules-cls-bgm" data-rule-container="rules-cls-bgm">
             <div class="rules-card-header">🎵 4. Danh sách Sound nền (bgm — Track A2)</div>
             <div class="rules-card-body">
               <div class="rules-loai-grid" id="rules-bgm-grid">
@@ -1057,7 +1057,7 @@
 
           <div class="split-resizer inner-split-resizer" data-tab-key="rules-cls-inner-4" data-min-w="190" title="Kéo trái/phải để chỉnh độ rộng giữa khung Sound nền và Sound Effect (Nhấp đúp để đặt lại)"></div>
 
-          <div class="rules-card rules-cls-sfx">
+          <div class="rules-card rules-cls-sfx" data-rule-container="rules-cls-sfx">
             <div class="rules-card-header">🔊 5. Danh sách Sound Effect (sfx — Track A3)</div>
             <div class="rules-card-body">
               <div class="rules-loai-grid" id="rules-sfx-grid">
@@ -1068,7 +1068,7 @@
         </div>
 
         <!-- KY NANG -->
-        <div class="rules-card">
+        <div class="rules-card" data-rule-container="rules-skills">
           <div class="rules-card-header">⚽ Danh sách Kỹ năng (ky_nang)</div>
           <div class="rules-card-body">
             <div class="rules-ky-nang-list" id="rules-ky-nang-list">
@@ -1083,7 +1083,7 @@
         </div>
 
         <!-- FOLDER STRUCTURE -->
-        <div class="rules-card">
+        <div class="rules-card" data-rule-container="rules-folders">
           <div class="rules-card-header">📁 Cấu trúc thư mục chuẩn (D:\Edit SofaZone)</div>
           <div class="rules-card-body">
             <pre class="rules-tree">D:\Edit SofaZone\
@@ -1117,7 +1117,7 @@
         </div>
 
         <!-- WORKFLOW -->
-        <div class="rules-card">
+        <div class="rules-card" data-rule-container="rules-workflow">
           <div class="rules-card-header">🔄 Quy trình làm việc chuẩn</div>
           <div class="rules-card-body">
             <div class="rules-workflow">
@@ -1168,7 +1168,7 @@
           </div>
 
           <!-- 1. BA BẢNG PHÂN LOẠI: SOURCE - LỚP PHỦ DESIGN - ANIMATION -->
-          <div class="sp-card sg-cls-card" id="sg-cls-card">
+          <div class="sp-card sg-cls-card" id="sg-cls-card" data-rule-container="sg-classifications">
             <div class="sg-cls-header">
               <div class="sg-cls-title-group">
                 <span>📋 5 Bảng Phân loại: Source · Lớp phủ · Animation · Sound nền · Sound Effect</span>
@@ -1359,7 +1359,7 @@
           </div>
 
           <!-- 2. FILE QUY TẮC (.TXT) -->
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="sg-style-rules">
             <div class="sp-card-header" style="display:flex; justify-content:space-between; align-items:center;">
               <span>📄 2. Quy tắc chọn Phân loại (.txt — Nguyên tắc luôn áp dụng)</span>
               <span class="sg-badge" id="sg-rules-status">🔒 Đang khóa</span>
@@ -1394,7 +1394,7 @@
           </div>
 
           <!-- 3. KHO VÍ DỤ ĐÃ DẠY AI (.JSON) -->
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="sg-examples">
             <div class="sp-card-header" style="display:flex; justify-content:space-between; align-items:center;">
               <span>📚 3. Kho bài mẫu phân loại đã dạy AI (<span id="sg-example-count">0</span> mẫu)</span>
               <button class="btn-secondary" id="sg-btn-clear-examples" title="Xóa toàn bộ kho ví dụ"
@@ -1425,7 +1425,7 @@
              ============================================================= -->
         <div class="sg-right">
 
-          <div class="sg-zone-banner zone-ai">
+          <div class="sg-zone-banner zone-ai" data-rule-container="sg-ai-run">
             <div class="sg-zone-title">🤖 KHU VỰC 2: AI GỢI Ý (SOURCE + LỚP PHỦ + ANIMATION + BGM + SFX) CHO VIDEO ĐANG DỰNG</div>
             <div class="sg-zone-sub">Chọn file Timeline CSV rồi bấm Phân tích → AI cập nhật từng nhóm lên bảng: <strong>Source</strong> + <strong>Lớp phủ</strong> + <strong>Animation</strong> + <strong>BGM</strong> + <strong>SFX</strong> dựa theo 5 bảng bên trái</div>
           </div>
@@ -1466,7 +1466,7 @@
           </div>
 
           <!-- 2. BẢNG KẾT QUẢ AI GỢI Ý & XUẤT CSV -->
-          <div class="sp-card sg-table-card">
+          <div class="sp-card sg-table-card" data-rule-container="sg-result-table">
 
             <!-- Thanh công cụ trên bảng -->
             <div class="sg-toolbar">
@@ -1523,7 +1523,7 @@
           </div>
 
           <!-- 3. NHẬT KÝ CHẠY AI -->
-          <div class="sp-card">
+          <div class="sp-card" data-rule-container="sg-log">
             <div class="sp-card-header">📜 Nhật ký Gợi ý Source</div>
             <div class="sp-log-box" id="sg-log-box" style="height:95px;"></div>
             <div class="v-split-resizer" data-vkey="sg-log-h" data-target="#sg-log-box" data-min-h="65" data-max-h="380" title="Kéo lên/xuống để chỉnh chiều cao Nhật ký (Nhấp đúp để đặt lại)"></div>
@@ -1541,7 +1541,7 @@
       <div class="sv-container">
 
         <!-- Banner + Chọn file CSV -->
-        <div class="sp-card sv-topbar-card">
+        <div class="sp-card sv-topbar-card" data-rule-container="sv-topbar">
           <div class="sv-header-row">
             <div class="sv-title-block">
               <div class="sv-title">🥈 SILVER SOURCE — HỒ SƠ YÊU CẦU TÌM SOURCE &amp; ĐỐI CHIẾU ĐỘ BAO PHỦ</div>
@@ -1594,7 +1594,7 @@
           <div class="sv-split-row">
 
             <!-- Cột trái: Bộ lọc & Danh sách SR -->
-            <div class="sv-req-list-pane sp-card">
+            <div class="sv-req-list-pane sp-card" data-rule-container="sv-req-list">
               <div class="sv-filter-bar">
                 <input type="text" id="sv-req-search" class="sp-search-input sv-search-input" placeholder="Tìm SR_001, nhân vật, đội, thời điểm, từ khóa..." />
                 <select id="sv-req-filter-priority" class="sv-select" aria-label="Lọc theo mức ưu tiên">
@@ -1633,7 +1633,7 @@
             <div class="split-resizer" data-tab-key="silver-req-detail" data-min-w="320" title="Kéo để chỉnh độ rộng danh sách &amp; khung chi tiết (Nhấp đúp để đặt lại)"></div>
 
             <!-- Cột phải: Khung Chi tiết Formatted Inspector -->
-            <div class="sv-req-detail-pane sp-card" id="sv-req-detail-pane">
+            <div class="sv-req-detail-pane sp-card" id="sv-req-detail-pane" data-rule-container="sv-req-detail">
               <div class="sv-detail-empty" id="sv-req-detail-empty">
                 <div style="font-size:2rem; margin-bottom:8px;">🥈</div>
                 <div style="font-weight:600; margin-bottom:4px;">Chọn một yêu cầu <code>SR_xxx</code> bên trái để xem hồ sơ chi tiết</div>
@@ -1647,7 +1647,7 @@
 
         <!-- VIEW 2: ĐỐI CHIẾU ĐỘ BAO PHỦ -->
         <section class="sv-panel sv-panel-coverage" id="sv-panel-coverage" hidden>
-          <div class="sp-card sv-cov-main-card">
+          <div class="sp-card sv-cov-main-card" data-rule-container="sv-cov-panel">
             <div class="sv-filter-bar">
               <input type="text" id="sv-cov-search" class="sp-search-input sv-search-input" placeholder="Tìm lời thoại, dòng TL/PL, SR_xxx, ghi chú, lý do..." />
               <select id="sv-cov-filter-step3" class="sv-select" aria-label="Lọc trạng thái bước 3">

@@ -1,0 +1,33 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><link rel="stylesheet" href="../workflows.css"><title>Tổng quan hệ thống</title>
+<h1>Tổng quan hệ thống · AE AI Tool (SofaZone)</h1><p class="date">Cập nhật 14/12/2026</p>
+<h2>Phần mềm này dùng để làm gì?</h2>
+<p><strong>AE AI Tool</strong> tự động hóa quy trình dựng video phân tích bóng đá dài (phong cách tư liệu SofaZone). Thay vì phải ghép tay từng ảnh/clip, lớp phủ, chuyển động, nhạc nền và hiệu ứng âm thanh cho hàng trăm câu thoại, phần mềm kết nối toàn bộ từ <strong>kịch bản CSV</strong> đến <strong>file XML mở thẳng trong Premiere Pro</strong> (hoặc script <code>.jsx</code> cho After Effects).</p>
+<h2>Đối tượng trung tâm: mỗi dòng là 1 "Clip A"</h2>
+<p>Mỗi dòng trong kịch bản <code>1_CSV_Timeline.csv</code> là một đoạn thời gian gồm <strong>7 thành phần</strong>:</p>
+<ul>
+<li><strong>Timeline &amp; Voice (Track A1):</strong> Thời điểm bắt đầu trên timeline và giọng đọc gốc.</li>
+<li><strong>Source chính / phụ (Track V1 / V2):</strong> Loại tư liệu hình ảnh (<code>rai_1_1</code> bàn thắng, <code>rai_1_2</code> kiến tạo, <code>rai_1_3</code> highlight chung, <code>rai_2</code> bối cảnh, phỏng vấn, báo chí, thông số, sa bàn...).</li>
+<li><strong>Lớp phủ Design (Track V3 / V4):</strong> Khung TV, phim 8mm, scout frame, bảng số liệu, tách người khỏi nền (<code>si</code>) và lớp texture/grain toàn video.</li>
+<li><strong>Animation:</strong> Chuyển động Ken Burns (<code>zoom_in</code>, <code>zoom_out</code>, <code>static</code>, <code>auto</code>...) và chuyển cảnh.</li>
+<li><strong>Sound nền BGM (Track A2):</strong> Nhạc nền nối liền mạch các dòng liên tiếp cùng mã.</li>
+<li><strong>Sound Effect SFX (Track A3):</strong> Hiệu ứng âm thanh điểm nhấn ở đầu đoạn.</li>
+<li><strong>Ngữ cảnh lịch sử:</strong> Cầu thủ, đội bóng, thời điểm, giải đấu (khác hoàn toàn với timecode dựng phim) để tìm đúng tư liệu lịch sử.</li>
+</ul>
+<h2>Thứ tự sử dụng 7 Tab theo đúng quy trình</h2>
+<ol>
+<li><strong>Cài đặt:</strong> Nhập và <em>Lưu</em> API key (Gemini Key 1, Key 2, OpenAI Key 3), tích ô <em>Sử dụng</em>, chỉnh thứ tự model và đường dẫn xuất/After Effects.</li>
+<li><strong>Quy tắc:</strong> Kiểm tra lại quy ước đặt tên file kho Source, cấu trúc thư mục <code>D:\Edit SofaZone</code> và quản lý danh sách 5 bảng phân loại + kỹ năng dùng chung.</li>
+<li><strong>Gợi ý Source - Animation:</strong> Nạp <code>1_CSV_Timeline.csv</code>, chỉnh quy tắc phong cách (<code>.txt</code>), dạy AI bằng kho ví dụ, chạy AI phân tích theo từng nhóm 8 dòng (hỗ trợ Pause/Continue, Xuất nháp CSV) rồi xuất <code>2_CSV_PhanLoaiSource.csv</code>.</li>
+<li><strong>Silver Source:</strong> Nạp <code>3_YeuCauSource.csv</code> và <code>3_DoiChieuDoBaoPhu.csv</code> để đọc trực quan từng mã <code>SR_xxx</code>, copy nhanh từ khóa tìm tư liệu và theo dõi tiến độ tìm xong (không ghi đè CSV gốc).</li>
+<li><strong>Gold Source:</strong> Đưa video/tư liệu thô vào để đọc metadata từ tên file, phát hiện chuyển cảnh bằng FFmpeg, cắt nhỏ theo chuẩn <code>{loai}_{cau_thu}_{doi_bong}_{thoi_diem}_[ky_nang]_[STT].mp4</code> và tạo <code>catalog.csv</code>.</li>
+<li><strong>Gen XML:</strong> Ghép <code>1_CSV_Timeline.csv</code> + <code>2_CSV_PhanLoaiSource.csv</code> + <code>catalog.csv</code> + Voice + Element + Sounds → kiểm tra tài nguyên → xuất FCP XML (<code>xmeml v4</code>) import vào Premiere Pro.</li>
+<li><strong>Tạo mới (nhánh After Effects riêng):</strong> Dùng khi muốn AI sinh script <code>.jsx</code> dựng hiệu ứng motion graphics nâng cao trực tiếp trong After Effects từ các file media lẻ.</li>
+</ol>
+<h2>Quy tắc vàng giúp tránh sai sót</h2>
+<ul>
+<li><strong>Không fallback sai thời điểm:</strong> Khi kho không có clip đúng cầu thủ/đội bóng/năm/giải đấu, Gen XML sẽ chừa khoảng trống và cắm marker <code>THIEU SOURCE DUNG THOI DIEM</code> chứ tuyệt đối không lấy clip khác năm để lấp vào.</li>
+<li><strong>Cảnh khó làm tay:</strong> Những pha bóng hoặc chiến thuật quá chi tiết sẽ để trống Source (<code>CAN LAM THU CONG</code>) để bạn tự xử lý trong Premiere.</li>
+<li><strong>Chạy thử vòng nhỏ trước:</strong> Khi test dự án mới, hãy chạy thử 10 dòng đầu từ đầu đến cuối để kiểm tra file XML trong Premiere trước khi chạy toàn bài 300–400 dòng.</li>
+<li><strong>Đọc quy tắc từng khu vực:</strong> Ở mỗi Tab có nút <strong>Quy tắc Tab</strong> ở góc dưới bên phải, và ở từng khung chức năng đều có nút <strong>?</strong> nhỏ ở góc trên để xem ngay mục đích và cách dùng chính xác.</li>
+</ul>
+</html>

@@ -1,4 +1,23 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><link rel="stylesheet" href="../workflows.css"><title>Silver Source</title>
-<h1>Silver Source · Yêu cầu tìm Source &amp; Đối chiếu độ bao phủ</h1><p class="date">Cập nhật 13/11/2026</p>
-<h2>Luồng hoạt động</h2><ol><li>Chọn thư mục chứa CSV (như <code>2_CSV_PhanTich</code>) để app tự nhận <code>3_YeuCauSource.csv</code> và <code>3_DoiChieuDoBaoPhu.csv</code>, hoặc chọn từng file riêng. Đường dẫn được nhớ cho lần mở sau và không gọi AI.</li><li>Ở chế độ <strong>Yêu cầu Source</strong>, lọc theo mức ưu tiên, loại Source hoặc tiến độ tìm; bấm vào từng mã <code>SR_xxx</code> để xem đầy đủ điều kiện bắt buộc, phương án thay thế, điều cần tránh, thông tin cần làm rõ và các mốc lời thoại.</li><li>Bấm vào chip từ khóa tìm kiếm để copy nhanh sang YouTube/Google tìm tư liệu gốc; đánh dấu <strong>Đã tìm xong</strong> để theo dõi tiến độ.</li><li>Ở chế độ <strong>Đối chiếu độ bao phủ</strong>, lọc theo trạng thái bước 3, bước 2, đoạn hoặc mã Source; bấm vào mã <code>SR_xxx</code> để nhảy thẳng sang hồ sơ yêu cầu tương ứng, hoặc bấm vào dòng để đọc toàn bộ ghi chú và lý do bước 2.</li></ol>
-<h2>Cần nhớ</h2><ul><li>Tab này chỉ đọc và trình bày trực quan hai file CSV Silver Source trên máy, không tự sửa hoặc ghi đè file CSV gốc.</li><li>Khi vừa cập nhật file CSV bên ngoài, bấm <strong>Tải lại</strong> để nạp dữ liệu mới nhất.</li><li>Trạng thái đánh dấu đã tìm xong được lưu riêng trên máy theo từng file yêu cầu trong <code>localStorage</code>.</li><li>Tư liệu gốc thu thập xong ở bước này sẽ được đưa sang tab <strong>Gold Source</strong> để cắt nhỏ và lập <code>catalog.csv</code>.</li></ul></html>
+<h1>Silver Source · Yêu cầu tìm Source &amp; Đối chiếu độ bao phủ</h1><p class="date">Cập nhật 14/12/2026</p>
+<h2>Mục đích của Tab này</h2>
+<p>Thực hiện <strong>Trạm 3 &amp; hỗ trợ Trạm 4</strong>: thay thế việc mở Excel khó nhìn để xem trực quan 2 file CSV tổng hợp yêu cầu tìm tư liệu (<code>3_YeuCauSource.csv</code>) và đối chiếu mức độ bao phủ từng câu thoại (<code>3_DoiChieuDoBaoPhu.csv</code>).</p>
+<h2>Đầu vào &amp; Đầu ra</h2>
+<ul>
+<li><strong>Đầu vào:</strong> Thư mục <code>2_CSV_PhanTich</code> (tự nhận cả 2 file) hoặc chọn lẻ <code>3_YeuCauSource.csv</code> và <code>3_DoiChieuDoBaoPhu.csv</code>.</li>
+<li><strong>Đầu ra:</strong> Tư liệu thô do bạn tìm/tải theo mã <code>SR_xxx</code> và bộ lọc, sẵn sàng đưa sang tab <strong>Gold Source</strong> để cắt nhỏ.</li>
+</ul>
+<h2>Từng bước sử dụng chính xác</h2>
+<ol>
+<li>Bấm <strong>📂 Chọn thư mục CSV</strong> trỏ tới thư mục <code>2_CSV_PhanTich</code> (hoặc chọn từng file riêng). Đường dẫn được tự động nhớ cho lần mở app sau.</li>
+<li>Ở chế độ <strong>Yêu cầu Source</strong>, lọc theo từ khóa, mức ưu tiên, loại Source hoặc tiến độ tìm; bấm từng mã <code>SR_xxx</code> bên trái để xem hồ sơ chi tiết bên phải.</li>
+<li>Bấm trực tiếp vào các chip từ khóa bên phải để copy nhanh sang YouTube/Google tìm tư liệu; tích dấu <strong>Đã tìm xong</strong> ở bảng để theo dõi tiến độ.</li>
+<li>Chuyển sang chế độ <strong>Đối chiếu độ bao phủ</strong> để rà từng dòng lời thoại, lọc theo trạng thái Bước 3, Bước 2, đoạn hoặc mã Source; bấm chip <code>SR_xxx</code> để nhảy thẳng về hồ sơ yêu cầu tương ứng.</li>
+</ol>
+<h2>Quy tắc, quy ước &amp; Lưu ý quan trọng</h2>
+<ul>
+<li><strong>Chỉ đọc — không ghi đè CSV gốc:</strong> Tab này tuyệt đối không sửa hoặc ghi đè <code>3_YeuCauSource.csv</code> và <code>3_DoiChieuDoBaoPhu.csv</code> trên ổ đĩa.</li>
+<li>Nếu vừa cập nhật nội dung file CSV ở ngoài (như từ GPT Web hoặc Excel), bấm <strong>🔄 Tải lại</strong> để nạp dữ liệu mới nhất.</li>
+<li>Trạng thái đánh dấu <em>Đã tìm xong</em> của từng <code>SR_xxx</code> được lưu cục bộ theo từng file trong <code>localStorage</code>.</li>
+</ul>
+</html>

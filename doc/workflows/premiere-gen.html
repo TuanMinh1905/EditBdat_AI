@@ -1,5 +1,25 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><link rel="stylesheet" href="../workflows.css"><title>Gen XML</title>
-<h1>Gen XML · Ghép dữ liệu cho Premiere</h1><p class="date">Cập nhật 13/11/2026</p>
-<p>CSV hoàn chỉnh từ Gợi ý Source tự điền vào tab này sau khi xuất. Bản nháp 2_CSV_PhanLoaiSource_Nhap.csv dành cho lưu/nạp lại tiến độ phân tích, không tự thay ô CSV phân loại của Gen XML.</p>
-<h2>Luồng hoạt động</h2><ol><li>Chọn CSV Timeline, CSV phân loại đã rà soát, catalog từ Gold Source và file voice tương ứng cùng bài.</li><li>Chọn thư mục tài nguyên, nơi lưu XML và tên file. Bổ sung SRT, Element, texture, Sounds và animation khi cần.</li><li>Kiểm tra trạng thái đầu vào/tài nguyên; đọc cảnh báo trước khi xác nhận xuất.</li><li>App ghép theo mã và bối cảnh rồi sinh FCP XML cho Premiere. Import XML vào Premiere, mở sequence và kiểm tra hình, tiếng, marker.</li></ol>
-<h2>Cần nhớ</h2><ul><li>Hai CSV phải khớp đoạn/câu/ý; catalog và mapping phải trỏ đến file có thật.</li><li>Không có clip đúng điều kiện thì đánh dấu thiếu Source, kể cả đuôi câu thiếu clip; không tự lấy clip bất kỳ để lấp chỗ trống.</li><li>V1/V2 chứa Source, V3 chứa Element, lớp texture phủ toàn video; A1 voice, A2 BGM, A3 SFX. Tách nền SI phụ thuộc tài nguyên và công cụ đã cấu hình.</li><li>Xuất XML không đóng gói media. Di chuyển media sau xuất có thể làm Premiere mất liên kết; marker là danh sách việc cần rà soát thủ công.</li></ul></html>
+<h1>Gen XML · Ghép dữ liệu xuất Premiere (Tool A)</h1><p class="date">Cập nhật 14/12/2026</p>
+<h2>Mục đích của Tab này</h2>
+<p>Thực hiện <strong>Trạm 6 (trạm cuối)</strong> của dây chuyền: tổng hợp toàn bộ CSV kịch bản, CSV phân loại, kho clip <code>catalog.csv</code>, Voice, Lớp phủ Element và Âm thanh thành một file FCP XML (<code>xmeml v4</code>) hoàn chỉnh để mở trong Adobe Premiere Pro.</p>
+<h2>Đầu vào &amp; Đầu ra</h2>
+<ul>
+<li><strong>Đầu vào:</strong> <code>1_CSV_Timeline.csv</code>, <code>2_CSV_PhanLoaiSource.csv</code> (bản hoàn chỉnh), <code>catalog.csv</code>, file Voice (<code>MP3</code>/<code>MP4</code>), thư mục Source gốc, thư mục xuất XML, tên file XML, cùng các tùy chọn SRT, Element, Texture V4, Animation và thư mục Sounds.</li>
+<li><strong>Đầu ra:</strong> File <code>.xml</code> (FPS 30, 1920×1080) gồm Track <code>V1/V2</code> (Source), <code>V3</code> (Element), <code>V_Subject</code> (ảnh tách nền SI), <code>V4</code> (Texture), <code>A1</code> (Voice), <code>A2</code> (BGM nối liền mạch), <code>A3</code> (SFX) và Sequence Markers.</li>
+</ul>
+<h2>Từng bước sử dụng chính xác</h2>
+<ol>
+<li>Kiểm tra 4 đầu vào bắt buộc (Timeline CSV, Phân loại Source CSV, Catalog CSV, Voice) và 2 thư mục gốc (Source Root, Thư mục lưu XML), đặt tên file XML.</li>
+<li>Chọn thêm thư mục Element, Texture V4, bật Animation và chọn thư mục Sounds (<code>Background</code> / <code>SFX</code>) nếu cần đầy đủ hiệu ứng.</li>
+<li>Xem card <strong>Trạng thái input</strong> đảm bảo đủ điều kiện, sau đó bấm nút xuất XML.</li>
+<li>Đọc kỹ hộp thoại <strong>Xác minh tài nguyên</strong>: kiểm tra các mã bị thiếu file thật (nếu có) rồi chọn quay lại bổ sung hoặc <em>Vẫn tiếp tục Gen XML</em>.</li>
+<li>Import file <code>.xml</code> vừa xuất vào Premiere Pro, mở sequence và kiểm tra các marker báo cảnh thiếu Source / cần làm thủ công.</li>
+</ol>
+<h2>Quy tắc, quy ước &amp; Lưu ý quan trọng</h2>
+<ul>
+<li><strong>Bản nháp không tự gắn vào đây:</strong> Chỉ <code>2_CSV_PhanLoaiSource.csv</code> hoàn chỉnh mới được tự động điền vào ô số 2 sau khi xuất từ tab Gợi ý Source; bản nháp <code>_Nhap.csv</code> không dùng để tự xuất chính thức.</li>
+<li><strong>Không fallback clip sai thời điểm:</strong> Câu thiếu clip đúng cầu thủ/đội/năm/giải đấu sẽ để khoảng trống và cắm marker <code>THIEU SOURCE DUNG THOI DIEM</code> (kể cả phần đuôi câu thiếu clip). Câu trống Source từ bước 2 sẽ cắm marker <code>CAN LAM THU CONG</code>.</li>
+<li><strong>Xác minh tài nguyên:</strong> File Element/BGM/SFX thiếu không chặn xuất XML; nếu bạn chọn tiếp tục, hệ thống bỏ qua tài nguyên thiếu và ghi danh sách vào <code>skipped_assets</code> + log.</li>
+<li><strong>Liên kết media:</strong> File XML lưu đường dẫn URL-encoded tới file gốc (không đóng gói media); không đổi tên hoặc dời thư mục sau khi xuất XML.</li>
+</ul>
+</html>

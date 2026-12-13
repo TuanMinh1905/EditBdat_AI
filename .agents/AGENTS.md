@@ -36,6 +36,8 @@ Code_AI/
 │   ├── index.html                   # UI chính (7 tab: Tạo mới, Quy tắc, Gợi ý Source - Animation, Silver Source, Gold Source, Gen XML, Cài đặt)
 │   ├── index.css                    # CSS duy nhất (design system)
 │   ├── renderer.js                  # UI logic chính
+│   ├── workflowHelp.js              # Nút & hộp thoại Quy tắc Tổng quan, từng Tab và từng Container
+│   ├── testWorkflowHelp.js          # Kiểm thử tài liệu quy tắc Tổng quan, Tab & Container
 │   └── testSilverSource.js          # Kiểm thử tab Silver Source & đổi tên Gold Source (không mở Electron)
 ├── python/                          # ── BACKEND ──
 │   ├── requirements.txt             # Python dependencies
@@ -65,6 +67,11 @@ Code_AI/
 │   └── source_examples.json         # Kho ví dụ câu thoại → loai_source (kèm vector embedding)
 ├── output/                          # Thư mục chứa .jsx và .aep output
 └── doc/                             # Tài liệu, ghi chú
+    ├── official/
+    │   └── Summary.md               # Summary chính thức hệ thống (bắt buộc cập nhật sau mỗi task)
+    ├── workflows/                   # Tài liệu quy tắc hiển thị trên App (overview.html + 7 file {tab}.html)
+    ├── workflows.css                # Stylesheet chung cho doc/workflows/*.html
+    └── draft/                       # Tài liệu nháp, log lịch sử và ghi chú cũ
 ```
 
 ### Quy tắc thư mục:
@@ -272,6 +279,12 @@ try {
 
 ## 8. Quy tắc đặc biệt cho AI (khi code với Gemini/AI assistant)
 
+> **Tóm tắt 4 nguyên tắc BẮT BUỘC sau mỗi task quan trọng:**
+> 1. **Auto Push lên GitHub bằng tiếng Việt (KHÔNG thêm icon/emoji bậy bạ)** và **KHÔNG tự tiện xóa comment của user** (nếu buộc phải xóa vì thay đoạn code thì phải hỏi ý kiến user trước) — xem mục **#13** & **#17**.
+> 2. **Tạo và luôn cập nhật file Summary (`doc/official/Summary.md`)** để conversation khác đọc vào vẫn hiểu rõ toàn hệ thống — xem mục **#15**.
+> 3. **Tạo và luôn cập nhật Quy tắc của Tổng quan, từng Tab và từng Container** ngay trên giao diện App dưới dạng nút bấm nhỏ gọn không chiếm không gian — xem mục **#16**.
+> 4. **Tạo và luôn cập nhật Rule code (`.agents/AGENTS.md`)** để các task sau tuân thủ nhất quán, không làm loãng/loạn hệ thống — xem mục **#18**.
+
 1. **Luôn đọc file AGENTS.md này trước khi bắt đầu code**
 2. **Không tự ý thay đổi tech stack** (ví dụ: đổi từ Flask sang FastAPI, đổi từ Vanilla JS sang React)
 3. **Không tạo file mới ngoài cấu trúc thư mục đã định** mà không ghi lại
@@ -302,32 +315,37 @@ try {
 12. **Thứ tự khởi tạo trong Python (`main.py`):**
     - Hàm `def log(message):` phải được định nghĩa ngay sau `app = Flask(__name__)`, **trước** bất kỳ dòng khởi tạo global instance nào (`MediaAnalyzer`, `ClipSplitter(log=log)`, v.v.).
     - Sau khi sửa `python/main.py`, luôn chạy `python -c "import ast; ast.parse(open('python/main.py', encoding='utf-8').read())"` để kiểm tra cú pháp.
-13. **Tự động Commit & Push lên Git bằng tiếng Việt sau mỗi lần sửa/viết code:**
-    - Cứ mỗi lần hoàn thành việc chỉnh sửa code hoặc viết code mới (sau khi đã kiểm tra cú pháp / test xong), **BẮT BUỘC** tự động thực hiện `git add`, `git commit`, và `git push` lên remote repo.
-    - **Nội dung commit message BẮT BUỘC viết bằng tiếng Việt**, mô tả rõ ràng các thay đổi vừa thực hiện.
+13. **Tự động Commit & Push lên Git bằng tiếng Việt (KHÔNG thêm icon bậy bạ):**
+    - Sau mỗi lần hoàn thành task quan trọng hoặc chỉnh sửa/viết code mới (sau khi đã kiểm tra cú pháp / test xong), **BẮT BUỘC** tự động thực hiện `git add`, `git commit`, và `git push` lên remote repo.
+    - **Nội dung commit message BẮT BUỘC viết bằng tiếng Việt**, mô tả rõ ràng các thay đổi vừa thực hiện, **tuyệt đối KHÔNG thêm icon/emoji bậy bạ** vào commit message.
+    - Chỉ stage các thay đổi thuộc task hiện tại; giữ nguyên thay đổi có sẵn của user hoặc task khác. Nếu commit/push thất bại, ghi nguyên nhân và bước còn thiếu vào `doc/official/Summary.md` và phản hồi cuối.
 14. **Khả năng kéo giãn (Resizable) & Responsive cho mọi Container lớn và nhỏ trên toàn Project:**
     - **Kéo rộng ngang (`.split-resizer` & `.inner-split-resizer`)**: Mọi bố cục 2 cột lớn (trái/phải của các tab) VÀ các cặp container con nằm cạnh nhau (ví dụ: Bảng 1 Source ↔ Bảng 2 Animation trong `#sg-cls-grid`, 2 khung Phân loại trong `#tab-rules`) đều phải đặt trong Flex row và có `.split-resizer` (hoặc `.split-resizer.inner-split-resizer`) ở giữa để kéo qua lại, lưu `localStorage`, nhấp đúp để reset.
     - **Kéo dài dọc (`.v-split-resizer`)**: Mọi khung danh sách, bảng, ô nhập quy tắc/prompt, log console bên trong các tab phải có thanh kéo dọc `.v-split-resizer` (`data-vkey`, `data-target`, `data-min-h`, `data-max-h`) ngay bên dưới để người dùng kéo cao/thấp tùy ý, lưu `localStorage`, nhấp đúp để reset.
     - **Kéo rộng từng cột bảng (`.th-col-resizer`)**: Mọi bảng dữ liệu (`.sg-cls-table`, `.sg-table`, `.sp-catalog-table`, `.rules-table`) đều tự động gắn `.th-col-resizer` trên `thead th` để kéo rộng/hẹp từng cột.
     - **Responsive theo kích thước Container (`@container` & `@media`)**: Các cột lớn (`.sg-right`, `.sg-left`, `.splitter-left`, `.splitter-right`, `.pgen-left`, `.pgen-right`, `.rules-container`) phải bật `container-type: inline-size` để khi người dùng kéo hẹp một cột, các container nhỏ bên trong tự động chuyển sang xếp chồng dọc (`flex-direction: column`), không bao giờ làm khuất hay cắt mất nội dung.
-
-16. **Cập nhật tài liệu luồng hoạt động theo tab sau mỗi task:**
-    - Kiểm tra `doc/workflows/*.html` của mọi tab bị ảnh hưởng; cập nhật nếu đổi thao tác, đầu vào/đầu ra, lưu/khôi phục, API/model/key, retry hoặc xử lý lỗi. Không ảnh hưởng luồng thì ghi rõ trong Summary.
-    - Viết quy trình và lưu ý sử dụng theo code hiện hành, không viết nhật ký task hoặc coi tính năng chưa có là đã hoạt động. Phân biệt quota 429, MAX_TOKENS và lỗi mạng. Không ghi bí mật.
-    - Nút trong tab đọc trực tiếp HTML tương ứng, giữ một nguồn nội dung và ngày cập nhật. Tab mới phải có tài liệu và nút đọc; nội dung chỉ hiện khi người dùng mở.
-    - Bàn giao gồm kiểm tra/cập nhật tài liệu tab liên quan, cập nhật Summary, kiểm tra phù hợp, commit và push thay đổi thuộc task.
-
-15. **Bàn giao bối cảnh qua Summary sau mỗi task:**
-    - Đầu mỗi conversation, **BẮT BUỘC** đọc `.agents/AGENTS.md` và `doc/Session_Summary_20261109.md` trước khi thực hiện task. Giữ tên Summary cố định dù ngày cập nhật thay đổi.
-    - Sau mỗi task, **BẮT BUỘC** cập nhật Summary trước khi trả lời kết thúc, kể cả task chỉ kiểm tra hoặc sửa tài liệu. Task chưa xong phải ghi tiến độ và nguyên nhân.
+15. **Tạo và luôn cập nhật file Summary (`doc/official/Summary.md`) sau mỗi task:**
+    - Đầu mỗi conversation, **BẮT BUỘC** đọc `.agents/AGENTS.md` và `doc/official/Summary.md` trước khi thực hiện task. Giữ đường dẫn và tên file Summary cố định (`doc/official/Summary.md`) dù ngày cập nhật thay đổi.
+    - Sau mỗi task, **BẮT BUỘC** cập nhật `doc/official/Summary.md` trước khi trả lời kết thúc, kể cả task chỉ kiểm tra hoặc sửa tài liệu. Task chưa xong phải ghi rõ tiến độ và nguyên nhân.
     - Nội dung gồm: ngày cập nhật, yêu cầu/quyết định của user, kết quả, file đã sửa, kiểm tra đã chạy và kết quả, giới hạn chưa kiểm chứng, việc còn tồn và bước tiếp theo. Nếu không sửa code hoặc không chạy test thì ghi rõ; không ghi kết quả chưa thực hiện.
     - Đặt trạng thái mới nhất ở đầu Summary; cập nhật thông tin hiện hành, giữ lịch sử có nhãn để tránh dùng nhầm quyết định cũ. Không ghi API key, token hoặc bí mật.
-    - Với task có code, cập nhật Summary trước khi commit và đưa vào cùng commit theo quy tắc #13. Task chỉ sửa quy tắc/tài liệu cũng phải commit và push thay đổi thuộc task, dùng commit message tiếng Việt.
-    - Chỉ stage thay đổi thuộc task; giữ nguyên thay đổi có sẵn của user hoặc task khác. Nếu commit/push thất bại, ghi nguyên nhân và bước còn thiếu vào Summary và phản hồi cuối.
+    - Với task có code, cập nhật Summary trước khi commit và đưa vào cùng commit theo quy tắc #13. Task chỉ sửa quy tắc/tài liệu cũng phải commit và push thay đổi thuộc task, dùng commit message tiếng Việt không icon.
+16. **Tạo và luôn cập nhật Quy tắc của Tổng quan, từng Tab và từng Container trên giao diện:**
+    - Quy tắc hiển thị ngay trên giao diện App qua các nút nhỏ gọn để không chiếm không gian: nút `Tổng quan` trên sidebar (`doc/workflows/overview.html`), nút `📖 Quy tắc Tab` ở từng tab (`doc/workflows/{tab}.html`), và nút `?` trên từng container (`WORKFLOW_CONTAINER_RULES` trong `src/workflowHelp.js` gắn qua `data-rule-container="..."`).
+    - Sau mỗi task, kiểm tra `doc/workflows/*.html` và `WORKFLOW_CONTAINER_RULES` cho mọi phần bị ảnh hưởng; cập nhật ngay nếu thay đổi thao tác, đầu vào/đầu ra, lưu/khôi phục, API/model/key, retry hoặc xử lý lỗi. Nếu không ảnh hưởng luồng giao diện thì ghi rõ trong Summary.
+    - Viết mục đích, từng bước sử dụng chính xác và quy tắc/lưu ý theo đúng code hiện hành (dễ hiểu cho người mới hoặc người lâu ngày quay lại đọc), không viết nhật ký task hay coi tính năng chưa có là đã hoạt động. Phân biệt quota 429, MAX_TOKENS và lỗi mạng; không ghi bí mật.
+    - Tab mới hoặc container chức năng mới bắt buộc phải có tài liệu, `data-rule-container` và nút đọc; nội dung chỉ hiện khi người dùng bấm mở.
+17. **Bảo vệ comment của user trong code:**
+    - Khi làm task mới, **KHÔNG được tự tiện xóa bất kỳ comment nào của user** trong mã nguồn.
+    - Nếu comment đó nằm trong file hoặc đoạn code **buộc phải xóa để thay bằng code mới**, AI **PHẢI dừng lại hỏi ý kiến user trước** khi xóa hoặc di dời comment đó.
+18. **Tạo và luôn cập nhật Rule code (`.agents/AGENTS.md`):**
+    - Sau mỗi task quan trọng có thay đổi cấu trúc thư mục, pattern kỹ thuật, lỗi mới gặp hoặc quy ước vận hành, **BẮT BUỘC** cập nhật `.agents/AGENTS.md` (mục 2, 7, 8, 9) để các task sau luôn tuân thủ đúng chuẩn chung, không làm loãng hay loạn hệ thống.
 
 ---
 
 ## 9. Lịch sử thay đổi Rule
+
+Ngày 14/12/2026: chuẩn hóa 4 nguyên tắc bắt buộc sau mỗi task quan trọng theo yêu cầu của user: (1) Auto commit & push tiếng Việt không icon/emoji bậy bạ + cấm tự tiện xóa comment của user (buộc xóa phải hỏi trước), (2) Chuyển Summary chính thức sang `doc/official/Summary.md` (giữ `doc/draft/` cho tài liệu cũ/nháp) và khôi phục `doc/workflows.css`, (3) Bổ sung nút Quy tắc gọn nhẹ trên giao diện cho Tổng quan (`overview.html`), từng Tab (`📖 Quy tắc Tab`) và 39 Container (`?` -> `WORKFLOW_CONTAINER_RULES` trong `src/workflowHelp.js`), (4) Chuẩn hóa và cập nhật `.agents/AGENTS.md` (mục #13–#18).
 
 Ngày 13/11/2026: user yêu cầu thêm tab **Silver Source** nằm giữa `Gợi ý Source - Animation` và `Cắt Clip`, đồng thời đổi tên tab `Cắt Clip` thành **Gold Source** để xem và đối chiếu `3_YeuCauSource.csv` + `3_DoiChieuDoBaoPhu.csv` trực quan thay vì mở Excel. Bổ sung `python/silver_source.py` + endpoint `/api/silver-source/load` + IPC `silver-source-load`, giao diện Master-Detail + bảng Đối chiếu có liên kết chéo `SR_xxx`, bộ lọc và đánh dấu tiến độ lưu ở `localStorage`; cập nhật `doc/workflows/silver-source.html` và tài liệu các tab liên quan.
 

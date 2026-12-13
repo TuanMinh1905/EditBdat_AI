@@ -1,5 +1,24 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><link rel="stylesheet" href="../workflows.css"><title>Tạo mới</title>
-<h1>Tạo mới · Dự án After Effects</h1><p class="date">Cập nhật 13/11/2026</p>
-<h2>Luồng hoạt động</h2><ol><li>Thêm media, kiểm tra danh sách và thông tin phân tích file.</li><li>Nhập yêu cầu dựng, chọn quy tắc/cấu hình phù hợp và đặt tên dự án, thư mục xuất.</li><li>Gửi yêu cầu tạo: app chuyển thông tin media và prompt đến AI theo các key đã lưu và bật Sử dụng, kiểm tra timeline trả về rồi sinh script JSX.</li><li>Xem trước hoặc sửa timeline nếu cần; chạy tạo dự án bằng After Effects theo các nút của tab.</li></ol>
-<h2>Cần nhớ</h2><ul><li>Media gốc phải còn đúng đường dẫn; AI tạo kế hoạch dựng, không thay thế việc kiểm tra hình/âm thanh trong AE.</li><li>Kiểm tra đường dẫn After Effects và API trong Cài đặt trước khi chạy. Đây là luồng AE, khác với Gen XML cho Premiere.</li><li>Đọc log khi lỗi; tránh bấm tạo liên tiếp khi yêu cầu trước chưa hoàn tất. Lưu kết quả ra thư mục xuất trước khi thay đổi đầu vào.</li></ul>
-<p>Tạo/preview/sửa timeline thử hết model Gemini Key 1 → hết model Key 2 → OpenAI Key 3; bỏ qua key đang tắt. Lỗi mạng/server Gemini thử lại một lần rồi sang key kế. OpenAI thành công thì làm tiếp phần tạo/sửa của tác vụ. Mọi key được bật đều lỗi thì tác vụ dừng và thông báo, giữ đầu vào để sửa Cài đặt rồi chạy lại. Quy tắc API, key và token nằm trong tài liệu Cài đặt.</p></html>
+<h1>Tạo mới · Dự án After Effects</h1><p class="date">Cập nhật 14/12/2026</p>
+<h2>Mục đích của Tab này</h2>
+<p>Dùng cho nhánh <strong>After Effects</strong> (tạo comp motion graphics/hiệu ứng nâng cao bằng ExtendScript <code>.jsx</code>). Tab này độc lập với quy trình dựng timeline dài cho Premiere ở <strong>Gen XML</strong>.</p>
+<h2>Đầu vào &amp; Đầu ra</h2>
+<ul>
+<li><strong>Đầu vào:</strong> Các file media gốc (video, ảnh, âm thanh) đã phân tích bằng FFprobe + mô tả yêu cầu hiệu ứng + tên dự án và thư mục xuất.</li>
+<li><strong>Đầu ra:</strong> Timeline JSON (có thể xem trước/chỉnh sửa) → script <code>.jsx</code> → mở tự động qua <code>AfterFX.exe -r</code> để tạo file dự án <code>.aep</code>.</li>
+</ul>
+<h2>Từng bước sử dụng chính xác</h2>
+<ol>
+<li>Thêm media vào khung bên trái, kiểm tra danh sách và thông số thời lượng/độ phân giải.</li>
+<li>Nhập mô tả hiệu ứng vào khung bên phải (hoặc chọn preset nhanh), đặt tên dự án và thư mục xuất.</li>
+<li>Bấm nút tạo: hệ thống gửi thông tin media + prompt sang AI (theo thứ tự key đã bật trong Cài đặt), kiểm tra cấu trúc timeline JSON rồi sinh script <code>.jsx</code>.</li>
+<li>Xem trước timeline hoặc sửa lại mô tả nếu cần; chạy mở dự án trong After Effects bằng các nút ở thẻ kết quả.</li>
+</ol>
+<h2>Quy tắc, quy ước &amp; Lưu ý quan trọng</h2>
+<ul>
+<li>Media gốc phải giữ nguyên đường dẫn trên ổ đĩa khi chạy script AE; AI chỉ dựng bố cục và keyframe ban đầu, vẫn cần kiểm tra hình/tiếng trong AE.</li>
+<li>Kiểm tra đường dẫn <code>AfterFX.exe</code> và API key trong tab <strong>Cài đặt</strong> trước khi chạy.</li>
+<li>Tạo/preview/sửa timeline dùng thứ tự dự phòng: <strong>hết model Gemini Key 1 → hết model Key 2 → OpenAI Key 3</strong> (bỏ qua key đang tắt hoặc chưa lưu). Lỗi mạng/server Gemini thử lại một lần rồi chuyển key kế; OpenAI thành công thì giữ OpenAI hết tác vụ.</li>
+<li>Nếu mọi key đang bật đều lỗi, tác vụ dừng và thông báo để bạn sửa Cài đặt rồi chạy lại; luôn giữ nguyên đầu vào đã nhập. Không bấm nút tạo liên tiếp khi yêu cầu trước chưa xong.</li>
+</ul>
+</html>

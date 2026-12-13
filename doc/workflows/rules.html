@@ -1,4 +1,23 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><link rel="stylesheet" href="../workflows.css"><title>Quy tắc</title>
-<h1>Quy tắc · Chuẩn bị dữ liệu dùng chung</h1><p class="date">Cập nhật 12/11/2026</p>
-<h2>Luồng hoạt động</h2><ol><li>Đọc quy ước tên clip, cấu trúc thư mục và các bảng Source, Element, Animation, BGM, SFX.</li><li>Mở khóa/chỉnh sửa bảng cần đổi, sửa mã và mô tả, kiểm tra ví dụ rồi Lưu. Hủy nếu không muốn giữ thay đổi.</li><li>Dùng các mã thống nhất khi phân tích Source, đối chiếu Silver Source, cắt clip ở Gold Source và xuất XML. Các bảng phân loại được chia sẻ giữa tab Quy tắc và Gợi ý Source.</li></ol>
-<h2>Cần nhớ</h2><ul><li>Đổi tên hiển thị khác với đổi mã phân loại. Đổi mã phải xem lại CSV, catalog và mapping tài nguyên đang dùng; dữ liệu cũ không tự hiểu một mã mới.</li><li>Source v2 dựa vào tên file: loại, cầu thủ, đội bóng, thời điểm; thời điểm lịch sử khác timecode trong video.</li><li><code>rai_1</code> là nhóm các loại <code>rai_1_1</code>, <code>rai_1_2</code>, <code>rai_1_3</code>; <code>rai_2</code> dùng cho bối cảnh như đường hầm, CĐV, ăn mừng.</li><li>Ví dụ minh họa giúp hiểu mã; sửa bảng không tự đổi tên hoặc di chuyển video trong kho. Kiểm tra lại đường dẫn tài nguyên khi chuyển máy.</li></ul></html>
+<h1>Quy tắc · Chuẩn bị dữ liệu &amp; Quy ước dùng chung</h1><p class="date">Cập nhật 14/12/2026</p>
+<h2>Mục đích của Tab này</h2>
+<p>Là trang tra cứu và quản lý <strong>luật chơi dùng chung</strong> cho cả dây chuyền: quy ước đặt tên file kho Source v2, 5 bảng phân loại (Source, Lớp phủ, Animation, BGM, SFX), danh sách kỹ năng và cấu trúc thư mục chuẩn <code>D:\Edit SofaZone</code>.</p>
+<h2>Đầu vào &amp; Đầu ra</h2>
+<ul>
+<li><strong>Đầu vào:</strong> Dữ liệu từ <code>templates/classifications.json</code> và danh sách kỹ năng trong <code>localStorage</code>.</li>
+<li><strong>Đầu ra:</strong> Các mã phân loại và kỹ năng đồng bộ trực tiếp sang tab <strong>Gợi ý Source - Animation</strong>, <strong>Gold Source</strong> và <strong>Gen XML</strong>.</li>
+</ul>
+<h2>Từng bước sử dụng chính xác</h2>
+<ol>
+<li>Đọc bảng quy tắc đặt tên clip chuẩn v2: <code>{loai}_{cau_thu}_{doi_bong}_{thoi_diem}_[ky_nang]_[STT].mp4</code>.</li>
+<li>Xem hoặc mở khóa/chỉnh sửa từng bảng trong 5 bảng phân loại (hoặc thêm kỹ năng mới trong khung Kỹ năng), kiểm tra kỹ mã và ví dụ rồi bấm Lưu.</li>
+<li>Đối chiếu cấu trúc thư mục chuẩn trên ổ <code>D:\Edit SofaZone</code> trước khi bắt đầu dự án video mới hoặc khi chuyển sang máy tính khác.</li>
+</ol>
+<h2>Quy tắc, quy ước &amp; Lưu ý quan trọng</h2>
+<ul>
+<li><strong>Source v2 dùng tên file làm nguồn sự thật:</strong> Thứ tự chuẩn là loại, cầu thủ, đội bóng, thời điểm; cầu thủ/đội viết liền không dấu, không chứa dấu <code>_</code>. Thời điểm lịch sử (năm/giải đấu) khác hoàn toàn với timecode cắt clip.</li>
+<li><strong>Phân biệt mã highlighted và bối cảnh:</strong> <code>rai_1</code> là tên nhóm, không gán trực tiếp cho 1 ý; dùng <code>rai_1_1</code> (bàn thắng), <code>rai_1_2</code> (kiến tạo), <code>rai_1_3</code> (highlight chung). <code>rai_2</code> dùng cho bối cảnh ngoài pha bóng (đường hầm, CĐV, ăn mừng...).</li>
+<li><strong>Cẩn trọng khi đổi mã (code):</strong> Đổi tên hiển thị là an toàn, nhưng đổi <code>code</code> sẽ làm các CSV, <code>catalog.csv</code> và file mapping (<code>element_map.json</code>, <code>sound_map.json</code>) cũ không tự khớp được nếu không cập nhật theo.</li>
+<li>Chỉnh sửa bảng ở đây không tự đổi tên hoặc di chuyển file video thật trong kho.</li>
+</ul>
+</html>
