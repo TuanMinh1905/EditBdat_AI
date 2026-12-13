@@ -274,6 +274,7 @@ try {
 | 20 | Premiere "File Import Failure" cho XML có ảnh PNG (stillframe) | PNG `<file>` elements có `<audio>` nhưng KHÔNG có `<video>` trong `<media>` block | Trong `_make_clip_item()`: ALL files phải có `<video>` với `<samplecharacteristics>` (width/height). Chỉ non-image files mới có `<audio>` |
 | 21 | Voice file (.mp4) trên audio track thiếu `<video>` trong media block | Voice `.mp4` chỉ có `<audio>` trong `<media>`, thiếu `<video>` → Premiere có thể báo lỗi | Thêm `<video><samplecharacteristics>` với width/height vào voice file `<media>` block |
 | 22 | Bảng Phân loại rỗng và các nút trong tab mới không phản hồi (`ReferenceError: Cannot access 'DEFAULT_SOURCE_TYPES' before initialization`) | Lệnh gọi `init();` đặt ở giữa file `src/renderer.js` (dòng 1002), trong khi các hằng số `const DEFAULT_SOURCE_TYPES`, `const DEFAULT_ANIMATION_TYPES` khai báo ở dưới (dòng 1797+). Hàm `function initSourceSuggester()` được hoist nhưng `const` nằm trong Temporal Dead Zone (TDZ) gây crash hàm khởi tạo | Lệnh gọi `init();` trong `src/renderer.js` **BẮT BUỘC** phải đặt ở dòng cuối cùng của file (sau tất cả khai báo `const`/`let`/`function`), và từng hàm `init*()` bên trong `init()` phải được bọc `try/catch` độc lập |
+| 23 | Mermaid báo `"Unable to render rich display"` trên GitHub / Markdown Preview | Dùng mũi tên hai chiều kèm nhãn `<-->|"..."|`, ký tự đặc biệt (`\`, `->`, `>=`, `;`, `&`, `@`, `*`) hoặc dấu `(`/`)`/`:` trong tiêu đề `subgraph` và nhãn cạnh | Chỉ dùng `-->|Nhãn ngắn|` hoặc `<-->` không nhãn; tránh `\`, `;`, `->`, `>=`, `&`, `@`, `*` và thẻ HTML trong Mermaid; viết tiêu đề subgraph dạng `subgraph ID ["Tiêu đề"]` |
 
 **Quy tắc:** Khi gặp lỗi mới và đã fix → thêm vào bảng trên.
 
@@ -346,6 +347,8 @@ try {
 ---
 
 ## 9. Lịch sử thay đổi Rule
+
+Ngày 14/12/2026 (sửa lỗi #23): chuẩn hóa cú pháp Mermaid trong `doc/infastrucutre/Architecture_And_Pipeline.md` để sửa lỗi `"Unable to render rich display"` và ghi nhận quy tắc viết Mermaid sạch vào bảng lỗi #23.
 
 Ngày 14/12/2026 (bổ sung): tạo thư mục `doc/infastrucutre/` và tài liệu [Architecture_And_Pipeline.md](../doc/infastrucutre/Architecture_And_Pipeline.md) vẽ sơ đồ toàn bộ kiến trúc 4 lớp, pipeline 6 trạm (Premiere + nhánh After Effects), track XML và luồng AI Provider Router để tra cứu nhanh.
 

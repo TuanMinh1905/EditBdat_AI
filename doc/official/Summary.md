@@ -10,7 +10,12 @@
 
 ## 1. Trạng thái mới nhất (2026-12-14)
 
-- **Task mới nhất — Sơ đồ Kiến trúc & Pipeline (`doc/infastrucutre/`):**
+- **Task mới nhất — Sửa lỗi render Mermaid trong sơ đồ Kiến trúc & Pipeline (`2026-12-14`):**
+  - User báo sơ đồ Mermaid bị lỗi `Unable to render rich display`.
+  - Đã chuẩn hóa lại toàn bộ 4 khối Mermaid trong [doc/infastrucutre/Architecture_And_Pipeline.md](../infastrucutre/Architecture_And_Pipeline.md): bỏ `<-->|"..."|`, `\`, `->`, `>=`, `;`, `&`, `@`, `*`, và dấu ngoặc/hai chấm trong tiêu đề `subgraph`; bổ sung mẹo mở nhanh khi cache trình xem bị kẹt.
+  - Ghi nhận lỗi #23 vào [.agents/AGENTS.md](../../.agents/AGENTS.md). Không sửa code ứng dụng nên không đổi `doc/workflows/*.html` và không chạy lại bộ test JS/Python; đã kiểm tra cú pháp Mermaid bằng script Python và `git diff --check`.
+
+- **Task trước đó — Sơ đồ Kiến trúc & Pipeline (`doc/infastrucutre/`):**
   - User yêu cầu vẽ 1 sơ đồ toàn bộ Kiến trúc & Pipeline hiện tại của project vào thư mục `doc/infastrucutre/`.
   - Đã tạo [doc/infastrucutre/Architecture_And_Pipeline.md](../infastrucutre/Architecture_And_Pipeline.md) gồm: bức tranh tổng quan tách 2 nhánh (Premiere 6 Trạm vs After Effects), sơ đồ Kiến trúc 4 lớp (Frontend `src/` → `preload.js`/`main.js` 42 IPC → Python Flask/Waitress 25 routes → Templates/Kho dữ liệu/Cloud AI/FFmpeg/Adobe), sơ đồ Pipeline 6 Trạm, cấu trúc Track FCP XML, sơ đồ luồng `AIProviderRouter` & phiên phân tích, và bảng tra cứu nhanh 7 Tab.
   - Không sửa code runtime hay luồng giao diện nên không cập nhật `doc/workflows/*.html` hay `WORKFLOW_CONTAINER_RULES`, và không chạy lại bộ test ứng dụng (kiểm tra bằng `git diff --check` và rà soát đối chiếu route/IPC/module thực tế trong repo).
