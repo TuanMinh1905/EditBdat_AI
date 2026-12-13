@@ -10,7 +10,13 @@
 
 ## 1. Trạng thái mới nhất (2026-12-14)
 
-- **Yêu cầu / Quyết định của user:**
+- **Task mới nhất — Sơ đồ Kiến trúc & Pipeline (`doc/infastrucutre/`):**
+  - User yêu cầu vẽ 1 sơ đồ toàn bộ Kiến trúc & Pipeline hiện tại của project vào thư mục `doc/infastrucutre/`.
+  - Đã tạo [doc/infastrucutre/Architecture_And_Pipeline.md](../infastrucutre/Architecture_And_Pipeline.md) gồm: bức tranh tổng quan tách 2 nhánh (Premiere 6 Trạm vs After Effects), sơ đồ Kiến trúc 4 lớp (Frontend `src/` → `preload.js`/`main.js` 42 IPC → Python Flask/Waitress 25 routes → Templates/Kho dữ liệu/Cloud AI/FFmpeg/Adobe), sơ đồ Pipeline 6 Trạm, cấu trúc Track FCP XML, sơ đồ luồng `AIProviderRouter` & phiên phân tích, và bảng tra cứu nhanh 7 Tab.
+  - Không sửa code runtime hay luồng giao diện nên không cập nhật `doc/workflows/*.html` hay `WORKFLOW_CONTAINER_RULES`, và không chạy lại bộ test ứng dụng (kiểm tra bằng `git diff --check` và rà soát đối chiếu route/IPC/module thực tế trong repo).
+  - Cập nhật mục 2 và mục 9 trong `.agents/AGENTS.md` để ghi nhận `doc/infastrucutre/Architecture_And_Pipeline.md`.
+
+- **Yêu cầu / Quyết định trước đó trong ngày (2026-12-14):**
   - Quy hoạch thư mục `doc/` rõ ràng: tài liệu chính thức nằm trong `doc/official/` (`doc/official/Summary.md`), tài liệu nháp/lịch sử giữ trong `doc/draft/`, tài liệu đọc trên giao diện nằm trong `doc/workflows/`.
   - Chuẩn hóa **4 nguyên tắc bắt buộc sau mỗi task quan trọng** trong `.agents/AGENTS.md`:
     1. **Auto Commit & Push lên GitHub bằng tiếng Việt**, tuyệt đối **không thêm icon/emoji bậy bạ** vào commit message; **không tự tiện xóa comment của user** trong code (nếu buộc phải xóa vì thay đoạn code thì phải hỏi ý kiến user trước).

@@ -69,6 +69,8 @@ Code_AI/
 └── doc/                             # Tài liệu, ghi chú
     ├── official/
     │   └── Summary.md               # Summary chính thức hệ thống (bắt buộc cập nhật sau mỗi task)
+    ├── infastrucutre/
+    │   └── Architecture_And_Pipeline.md  # Sơ đồ toàn bộ Kiến trúc & Pipeline hiện hành (Mermaid)
     ├── workflows/                   # Tài liệu quy tắc hiển thị trên App (overview.html + 7 file {tab}.html)
     ├── workflows.css                # Stylesheet chung cho doc/workflows/*.html
     └── draft/                       # Tài liệu nháp, log lịch sử và ghi chú cũ
@@ -344,6 +346,8 @@ try {
 ---
 
 ## 9. Lịch sử thay đổi Rule
+
+Ngày 14/12/2026 (bổ sung): tạo thư mục `doc/infastrucutre/` và tài liệu [Architecture_And_Pipeline.md](../doc/infastrucutre/Architecture_And_Pipeline.md) vẽ sơ đồ toàn bộ kiến trúc 4 lớp, pipeline 6 trạm (Premiere + nhánh After Effects), track XML và luồng AI Provider Router để tra cứu nhanh.
 
 Ngày 14/12/2026: chuẩn hóa 4 nguyên tắc bắt buộc sau mỗi task quan trọng theo yêu cầu của user: (1) Auto commit & push tiếng Việt không icon/emoji bậy bạ + cấm tự tiện xóa comment của user (buộc xóa phải hỏi trước), (2) Chuyển Summary chính thức sang `doc/official/Summary.md` (giữ `doc/draft/` cho tài liệu cũ/nháp) và khôi phục `doc/workflows.css`, (3) Bổ sung nút Quy tắc gọn nhẹ trên giao diện cho Tổng quan (`overview.html`), từng Tab (`📖 Quy tắc Tab`) và 39 Container (`?` -> `WORKFLOW_CONTAINER_RULES` trong `src/workflowHelp.js`), (4) Chuẩn hóa và cập nhật `.agents/AGENTS.md` (mục #13–#18).
 
