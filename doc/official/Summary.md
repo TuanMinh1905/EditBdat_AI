@@ -10,7 +10,11 @@
 
 ## 1. Trạng thái mới nhất (2026-12-14)
 
-- **Task mới nhất — Sửa lỗi render Mermaid trong sơ đồ Kiến trúc & Pipeline (`2026-12-14`):**
+- **Task mới nhất — Viết lại sơ đồ quy trình vận hành Input → từng bước → Output (`2026-12-14`):**
+  - Theo góp ý của user (không quan tâm giải thích code, chỉ cần nhìn rõ quy trình vận hành từng bước từ Input gì đến Output gì), đã viết lại toàn bộ [doc/infastrucutre/Architecture_And_Pipeline.md](../infastrucutre/Architecture_And_Pipeline.md) thuần theo góc nhìn sử dụng thực tế: Bước 0 chuẩn bị → Sơ đồ quy trình 6 bước → Bảng chi tiết Input/Thao tác/Output từng bước → Sơ đồ các tầng Track nhận được trong Premiere Pro → Nhánh phụ After Effects (Tab Tạo mới) → Bản đồ 7 Tab.
+  - Không sửa code ứng dụng hay giao diện nên không cập nhật `doc/workflows/*.html` / `.agents/AGENTS.md` và không chạy lại bộ test JS/Python; đã kiểm tra cú pháp 3 khối Mermaid bằng script Python và `git diff --check`.
+
+- **Task trước đó — Sửa lỗi render Mermaid trong sơ đồ Kiến trúc & Pipeline (`2026-12-14`):**
   - User báo sơ đồ Mermaid bị lỗi `Unable to render rich display`.
   - Đã chuẩn hóa lại toàn bộ 4 khối Mermaid trong [doc/infastrucutre/Architecture_And_Pipeline.md](../infastrucutre/Architecture_And_Pipeline.md): bỏ `<-->|"..."|`, `\`, `->`, `>=`, `;`, `&`, `@`, `*`, và dấu ngoặc/hai chấm trong tiêu đề `subgraph`; bổ sung mẹo mở nhanh khi cache trình xem bị kẹt.
   - Ghi nhận lỗi #23 vào [.agents/AGENTS.md](../../.agents/AGENTS.md). Không sửa code ứng dụng nên không đổi `doc/workflows/*.html` và không chạy lại bộ test JS/Python; đã kiểm tra cú pháp Mermaid bằng script Python và `git diff --check`.
