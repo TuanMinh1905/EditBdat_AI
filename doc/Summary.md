@@ -10,7 +10,12 @@
 
 ## 1. Trạng thái mới nhất (2026-12-14)
 
-- **Task mới nhất — Tạo file `doc/infastrucutre/Overview.md` bản v1 (`2026-12-14`):**
+- **Task mới nhất — Xóa trắng `doc/infastrucutre/Overview.md` để viết từng phần cùng user (`2026-12-14`):**
+  - Theo yêu cầu của user (muốn cùng viết và cập nhật từng phần thay vì AI tự viết sẵn toàn bộ), đã xóa trắng toàn bộ nội dung trong [doc/infastrucutre/Overview.md](infastrucutre/Overview.md) để giữ file trống sẵn sàng trong `doc/infastrucutre/`.
+  - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
+  - **Bước tiếp theo:** Chờ user chỉ định phần đầu tiên để cùng xây dựng nội dung `doc/infastrucutre/Overview.md` (có thể chèn kèm hình ảnh nếu cần).
+
+- **Task trước đó — Tạo file `doc/infastrucutre/Overview.md` bản v1 (`2026-12-14`):**
   - User yêu cầu cùng từng bước tạo và cập nhật file `Overview` đặt trong thư mục `doc/infastrucutre/` để sau một thời gian dài quay lại, mở file này ra là hiểu nhanh Project là gì và làm như thế nào.
   - Đã tạo mới [doc/infastrucutre/Overview.md](infastrucutre/Overview.md) (bản `v1` gồm 7 phần: bức tranh 30 giây & Target, tư duy trung tâm Clip A & nguyên tắc chống bịa hình, sơ đồ + bảng quy trình 6 trạm, bản đồ 7 Tab & thư mục `D:\Edit SofaZone`, checklist Quick Start, chỉ mục tài liệu liên quan và checklist mở rộng từng bước), cập nhật mục 2 & mục 9 trong [.agents/AGENTS.md](../.agents/AGENTS.md) và cập nhật `doc/Summary.md`.
   - **Kiểm tra & Giới hạn:** Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python; đã kiểm tra cú pháp Mermaid (tuân thủ quy tắc lỗi #23), kiểm tra tồn tại các file liên kết nội bộ và chạy `git diff --check`.
