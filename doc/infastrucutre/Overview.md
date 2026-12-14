@@ -174,3 +174,58 @@
     </tr>
   </tbody>
 </table>
+
+
+---
+
+## ITIO - Step 3 : Hạn chế trùng lặp khi tìm Source
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th colspan="2" align="left">1. ISSUE — Vấn đề cần giải quyết</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="2" valign="top">
+        <ul>
+          <li>Nếu tìm Source theo từng Object một sẽ gây ra <strong>hiện tượng trùng lặp rất nhiều</strong>.</li>
+          <li><strong>406 Object không lẽ phải tìm 406 cái Video?</strong></li>
+          <li>Trong khi thực tế <strong>1 video tải về có thể phục vụ cho nhiều Object khác nhau</strong>.</li>
+        </ul>
+        <p><img src="images/step3_issue.png" alt="Tim kiem rieng le de trung lap tu lieu: 406 Object thanh 406 luot tim" width="480" /></p>
+      </td>
+    </tr>
+    <tr>
+      <th width="36%" align="left">2. INPUT</th>
+      <th width="64%" align="left">3. TARGET OUTPUT</th>
+    </tr>
+    <tr>
+      <td valign="top">
+        <ul>
+          <li><strong>File <code>2_CSV_PhanLoaiSource.csv</code></strong> từ Step 2 (chứa toàn bộ Object câu thoại đã điền đầy đủ thuộc tính Source và Ngữ cảnh lịch sử).</li>
+        </ul>
+      </td>
+      <td valign="top">
+        <p>Tạo ra <strong>2 file CSV</strong>:</p>
+        <ol>
+          <li>
+            <strong><code>3_YeuCauSource.csv</code></strong> — Danh sách những tư liệu cần tìm sau khi đã gom nhóm:
+            <ul>
+              <li>Gom từ <strong>468 lượt cần source (406 Object)</strong> xuống chỉ còn <strong>58 Source Request (<code>SR</code>)</strong>.</li>
+              <li>Ký hiệu theo mã: <code>SR_001</code>, <code>SR_002</code>, ..., <code>SR_058</code> (ví dụ ở Video số 1 gồm các mã <code>SR_001</code>, <code>SR_002</code>, ..., <code>SR_058</code>).</li>
+            </ul>
+          </li>
+          <li>
+            <strong><code>3_DoiChieuDoBaoPhu.csv</code> (<code>3_DoiChieu.csv</code>)</strong> — <strong>Bản đồ chỉ định</strong> Object nào cần sử dụng Source Request (<code>SR_xxx</code>) nào:
+            <ul>
+              <li>Mục đích: làm <strong>file Input cho Step 4</strong> (và theo dõi độ bao phủ tư liệu).</li>
+            </ul>
+            <p><img src="images/step3_target_output_doichieu.png" alt="Ban do gom nhom Object 1..6 vao SR_001, SR_002, SR_003" width="440" /></p>
+          </li>
+        </ol>
+      </td>
+    </tr>
+  </tbody>
+</table>

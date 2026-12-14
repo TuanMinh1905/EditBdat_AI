@@ -10,7 +10,12 @@
 
 ## 1. Trạng thái mới nhất (2026-12-14)
 
-- **Task mới nhất — Tạo bản song song `Overview_Detail.md` và thêm quy tắc #19 (`2026-12-14`):**
+- **Task mới nhất — Bổ sung khung `ITIO - Step 3 : Hạn chế trùng lặp khi tìm Source` vào 2 file Overview (`2026-12-14`):**
+  - Theo yêu cầu của user và quy tắc #19, đã lưu 2 ảnh minh họa (`doc/infastrucutre/images/step3_issue.png` và `doc/infastrucutre/images/step3_target_output_doichieu.png`) và nối y chang khung `ITIO - Step 3 : Hạn chế trùng lặp khi tìm Source` (`1. ISSUE`, `2. INPUT` `2_CSV_PhanLoaiSource.csv`, `3. TARGET OUTPUT` gồm `3_YeuCauSource.csv` gom từ 468 lượt cần source / 406 Object xuống còn 58 `SR` và `3_DoiChieuDoBaoPhu.csv` / `3_DoiChieu.csv` làm input cho Step 4) vào cả [doc/infastrucutre/Overview.md](infastrucutre/Overview.md) lẫn [doc/infastrucutre/Overview_Detail.md](infastrucutre/Overview_Detail.md).
+  - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
+  - **Bước tiếp theo:** Chờ user xem lại Step 3, góp ý chỉnh sửa (nếu cần) hoặc chuyển sang Step 4.
+
+- **Task trước đó — Tạo bản song song `Overview_Detail.md` và thêm quy tắc #19 (`2026-12-14`):**
   - Theo yêu cầu của user, đã tạo [doc/infastrucutre/Overview_Detail.md](infastrucutre/Overview_Detail.md) sao y chang [doc/infastrucutre/Overview.md](infastrucutre/Overview.md) (1 file để user tự rút gọn đọc nhanh, 1 file giữ nguyên bản đầy đủ để tra cứu chi tiết khi cần).
   - Đã thêm quy tắc **#19** vào [.agents/AGENTS.md](../.agents/AGENTS.md) (cùng cập nhật mục 2 và mục 9): mọi bổ sung mới cho Overview phải ghi y chang vào cả 2 file và tuyệt đối không ghi đè những đoạn user đã rút gọn trong `Overview.md`.
   - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
