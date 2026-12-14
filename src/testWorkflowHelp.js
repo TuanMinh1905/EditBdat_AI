@@ -250,18 +250,18 @@ function createFakeDom() {
   return { document, FakeNode };
 }
 
-test('official Summary, workflows.css, overview.html and all 7 tab docs exist with valid structure', () => {
-  assert.ok(existsSync(path.join(rootDir, 'doc', 'official', 'Summary.md')));
-  assert.ok(existsSync(path.join(rootDir, 'doc', 'workflows.css')));
-  assert.ok(existsSync(path.join(rootDir, 'doc', 'workflows', 'overview.html')));
+test('Summary, workflows.css, overview.html and all 7 tab docs exist with valid structure', () => {
+  assert.ok(existsSync(path.join(rootDir, 'doc', 'Summary.md')));
+  assert.ok(existsSync(path.join(rootDir, 'src', 'workflows', 'workflows.css')));
+  assert.ok(existsSync(path.join(rootDir, 'src', 'workflows', 'overview.html')));
 
-  const overview = readFileSync(path.join(rootDir, 'doc', 'workflows', 'overview.html'), 'utf8');
+  const overview = readFileSync(path.join(rootDir, 'src', 'workflows', 'overview.html'), 'utf8');
   assert.match(overview, /Phần mềm này dùng để làm gì\?/);
   assert.match(overview, /Thứ tự sử dụng 7 Tab/);
 
   for (const tab of EXPECTED_TABS) {
-    const file = path.join(rootDir, 'doc', 'workflows', `${tab}.html`);
-    assert.ok(existsSync(file), `Missing doc/workflows/${tab}.html`);
+    const file = path.join(rootDir, 'src', 'workflows', `${tab}.html`);
+    assert.ok(existsSync(file), `Missing src/workflows/${tab}.html`);
     const content = readFileSync(file, 'utf8');
     assert.match(content, /Cập nhật 14\/12\/2026/, `${tab}.html should have updated date`);
     assert.match(content, /<h2>Mục đích của Tab này<\/h2>/, `${tab}.html missing Mục đích`);

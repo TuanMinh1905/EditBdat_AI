@@ -3,16 +3,21 @@
 > **Mục đích file này:** Tài liệu bàn giao chính thức giúp bất kỳ AI conversation mới nào hoặc chính user sau thời gian dài quay lại đọc vào là nắm trọn mục tiêu, dây chuyền, cấu trúc code, quy tắc vận hành và trạng thái mới nhất của dự án **AE AI Tool (SofaZone)**.
 >
 > - **Project path:** `c:\Users\GP\Desktop\Edit Bdat\Code_AI`
-> - **Rule code bắt buộc:** [.agents/AGENTS.md](../../.agents/AGENTS.md) — **Luôn đọc kỹ trước khi viết code.**
+> - **Rule code bắt buộc:** [.agents/AGENTS.md](../.agents/AGENTS.md) — **Luôn đọc kỹ trước khi viết code.**
 > - **Cập nhật lần cuối:** `2026-12-14`
 
 ---
 
 ## 1. Trạng thái mới nhất (2026-12-14)
 
-- **Task mới nhất — Viết lại sơ đồ quy trình vận hành Input → từng bước → Output (`2026-12-14`):**
-  - Theo góp ý của user (không quan tâm giải thích code, chỉ cần nhìn rõ quy trình vận hành từng bước từ Input gì đến Output gì), đã viết lại toàn bộ [doc/infastrucutre/Architecture_And_Pipeline.md](../infastrucutre/Architecture_And_Pipeline.md) thuần theo góc nhìn sử dụng thực tế: Bước 0 chuẩn bị → Sơ đồ quy trình 6 bước → Bảng chi tiết Input/Thao tác/Output từng bước → Sơ đồ các tầng Track nhận được trong Premiere Pro → Nhánh phụ After Effects (Tab Tạo mới) → Bản đồ 7 Tab.
-  - Không sửa code ứng dụng hay giao diện nên không cập nhật `doc/workflows/*.html` / `.agents/AGENTS.md` và không chạy lại bộ test JS/Python; đã kiểm tra cú pháp 3 khối Mermaid bằng script Python và `git diff --check`.
+- **Task mới nhất — Di chuyển `doc/workflows/` sang `src/workflows/` (`2026-12-14`):**
+  - User yêu cầu di chuyển thư mục `workflows` ra khỏi `doc/` để thư mục `doc/` chỉ dùng lưu file Markdown ghi chú của user.
+  - Đã di chuyển toàn bộ 8 file HTML (`overview.html` + 7 file `{tab}.html`) và `workflows.css` sang `src/workflows/`, cập nhật thẻ stylesheet trong 8 file HTML từ `../workflows.css` thành `workflows.css`, xóa thư mục `doc/workflows/`, cập nhật `main.js` (`workflowPath` + `save-workflow-document`), `src/testSilverSource.js`, `src/testWorkflowHelp.js`, `.agents/AGENTS.md` và đồng bộ đường dẫn `doc/Summary.md` (do user đã dời file Summary ra `doc/Summary.md`).
+  - **Kiểm tra:** `node --check main.js`, `preload.js`, `src/workflowHelp.js`, `src/renderer.js` đều đạt; `node --test src/testWorkflowHelp.js src/testSilverSource.js src/testApiKeySettings.js src/testAssetPreviewLoading.js src/testAssetVerification.js src/testBackendStartup.js src/testSourceSuggester.js` đạt **88 test pass, 1 smoke bỏ qua, 0 lỗi**. Xác nhận `doc/` không còn `workflows/` hay `workflows.css`. Chưa mở trực tiếp cửa sổ Electron GUI thật.
+
+- **Task trước đó — Viết lại sơ đồ quy trình vận hành Input → từng bước → Output (`2026-12-14`):**
+  - Theo góp ý của user (không quan tâm giải thích code, chỉ cần nhìn rõ quy trình vận hành từng bước từ Input gì đến Output gì), đã viết lại toàn bộ [doc/infastrucutre/Architecture_And_Pipeline.md](infastrucutre/Architecture_And_Pipeline.md) thuần theo góc nhìn sử dụng thực tế: Bước 0 chuẩn bị → Sơ đồ quy trình 6 bước → Bảng chi tiết Input/Thao tác/Output từng bước → Sơ đồ các tầng Track nhận được trong Premiere Pro → Nhánh phụ After Effects (Tab Tạo mới) → Bản đồ 7 Tab.
+  - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `.agents/AGENTS.md` và không chạy lại bộ test JS/Python; đã kiểm tra cú pháp 3 khối Mermaid bằng script Python và `git diff --check`.
 
 - **Task trước đó — Sửa lỗi render Mermaid trong sơ đồ Kiến trúc & Pipeline (`2026-12-14`):**
   - User báo sơ đồ Mermaid bị lỗi `Unable to render rich display`.
@@ -85,14 +90,14 @@ Toàn bộ hệ thống xoay quanh một đối tượng trung tâm gọi là **
 
 | Tab (`data-tab`) | Vai trò chính | File UI & Logic liên quan |
 |---|---|---|
-| **Tổng quan (`overview`)** | Hộp thoại giải thích toàn bộ hệ thống cho người mới / lâu ngày quay lại (nút ở cuối sidebar) | `src/workflowHelp.js`, `doc/workflows/overview.html` |
+| **Tổng quan (`overview`)** | Hộp thoại giải thích toàn bộ hệ thống cho người mới / lâu ngày quay lại (nút ở cuối sidebar) | `src/workflowHelp.js`, `src/workflows/overview.html` |
 | **Tạo mới (`create`)** | Nhánh tạo dự án **After Effects** (hiệu ứng motion graphics phức tạp từ danh sách media + prompt AI → sinh `.jsx` & chạy `AfterFX.exe`) | `src/index.html`, `src/renderer.js`, `python/jsx_generator.py`, `python/media_analyzer.py`, `python/timeline_validator.py` |
-| **Quy tắc (`rules`)** | Trung tâm xem quy ước đặt tên clip v2, danh sách kỹ năng, cấu trúc thư mục `D:\Edit SofaZone` và xem/sửa nhanh 5 bảng phân loại (đồng bộ với tab Gợi ý Source) | `templates/classifications.json`, `src/renderer.js`, `doc/workflows/rules.html` |
-| **Gợi ý Source - Animation (`source-suggester`)** | Tool 1: Chỉnh 5 bảng phân loại, sửa `source_style_rules.txt`, quản lý kho ví dụ RAG (`source_examples.json`), chạy AI phân loại từng nhóm 8 dòng với Pause/Continue/Làm mới/Xuất nháp CSV/Xuất hoàn chỉnh | `python/source_suggester.py`, `python/source_metadata.py`, `src/renderer.js`, `doc/workflows/source-suggester.html` |
-| **Silver Source (`silver-source`)** | Đọc trực quan `3_YeuCauSource.csv` & `3_DoiChieuDoBaoPhu.csv` thay Excel (chế độ Master-Detail theo `SR_xxx`, copy chip từ khóa, đánh dấu đã tìm xong vào `localStorage`, liên kết chéo `SR_xxx`; chỉ đọc, không ghi đè CSV gốc) | `python/silver_source.py`, `src/renderer.js`, `doc/workflows/silver-source.html` |
-| **Gold Source (`clip-splitter`)** | Tool B (trước đây tên *Cắt Clip*): đọc metadata từ tên file video gốc, phát hiện chuyển cảnh bằng FFmpeg, cắt thành clip nhỏ đặt tên chuẩn và ghi `catalog.csv` | `python/clip_splitter.py`, `python/source_metadata.py`, `src/renderer.js`, `doc/workflows/clip-splitter.html` |
-| **Gen XML (`premiere-gen`)** | Tool A: kiểm tra đầu vào & xác minh tài nguyên trước khi xuất (`/api/verify-assets`), tách nền ảnh SI (`subject_isolator.py`), sinh FCP XML (`V1-V4`, `V_Subject`, `A1-A3`, Transitions, Markers) | `python/premiere_xml_generator.py`, `python/asset_service.py`, `python/subject_isolator.py`, `doc/workflows/premiere-gen.html` |
-| **Cài đặt (`settings`)** | Quản lý Gemini Key 1, Key 2, OpenAI Key 3 (Lưu/Chỉnh sửa/Sử dụng riêng), danh sách tối đa 8 model Gemini, model OpenAI (`gpt-6.1-sol`), thống kê Token theo từng key, đường dẫn AE/Output/Comp | `main.js`, `python/ai_provider_router.py`, `python/gemini_key_pool.py`, `python/token_tracker.py`, `doc/workflows/settings.html` |
+| **Quy tắc (`rules`)** | Trung tâm xem quy ước đặt tên clip v2, danh sách kỹ năng, cấu trúc thư mục `D:\Edit SofaZone` và xem/sửa nhanh 5 bảng phân loại (đồng bộ với tab Gợi ý Source) | `templates/classifications.json`, `src/renderer.js`, `src/workflows/rules.html` |
+| **Gợi ý Source - Animation (`source-suggester`)** | Tool 1: Chỉnh 5 bảng phân loại, sửa `source_style_rules.txt`, quản lý kho ví dụ RAG (`source_examples.json`), chạy AI phân loại từng nhóm 8 dòng với Pause/Continue/Làm mới/Xuất nháp CSV/Xuất hoàn chỉnh | `python/source_suggester.py`, `python/source_metadata.py`, `src/renderer.js`, `src/workflows/source-suggester.html` |
+| **Silver Source (`silver-source`)** | Đọc trực quan `3_YeuCauSource.csv` & `3_DoiChieuDoBaoPhu.csv` thay Excel (chế độ Master-Detail theo `SR_xxx`, copy chip từ khóa, đánh dấu đã tìm xong vào `localStorage`, liên kết chéo `SR_xxx`; chỉ đọc, không ghi đè CSV gốc) | `python/silver_source.py`, `src/renderer.js`, `src/workflows/silver-source.html` |
+| **Gold Source (`clip-splitter`)** | Tool B (trước đây tên *Cắt Clip*): đọc metadata từ tên file video gốc, phát hiện chuyển cảnh bằng FFmpeg, cắt thành clip nhỏ đặt tên chuẩn và ghi `catalog.csv` | `python/clip_splitter.py`, `python/source_metadata.py`, `src/renderer.js`, `src/workflows/clip-splitter.html` |
+| **Gen XML (`premiere-gen`)** | Tool A: kiểm tra đầu vào & xác minh tài nguyên trước khi xuất (`/api/verify-assets`), tách nền ảnh SI (`subject_isolator.py`), sinh FCP XML (`V1-V4`, `V_Subject`, `A1-A3`, Transitions, Markers) | `python/premiere_xml_generator.py`, `python/asset_service.py`, `python/subject_isolator.py`, `src/workflows/premiere-gen.html` |
+| **Cài đặt (`settings`)** | Quản lý Gemini Key 1, Key 2, OpenAI Key 3 (Lưu/Chỉnh sửa/Sử dụng riêng), danh sách tối đa 8 model Gemini, model OpenAI (`gpt-6.1-sol`), thống kê Token theo từng key, đường dẫn AE/Output/Comp | `main.js`, `python/ai_provider_router.py`, `python/gemini_key_pool.py`, `python/token_tracker.py`, `src/workflows/settings.html` |
 
 ---
 

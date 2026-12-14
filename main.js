@@ -22,7 +22,7 @@ const WORKFLOW_TABS = new Set(['overview', 'create', 'rules', 'source-suggester'
 const WORKFLOW_TAGS = new Set(['h1', 'h2', 'h3', 'p', 'div', 'span', 'ul', 'ol', 'li', 'strong', 'b', 'em', 'i', 'u', 's', 'blockquote', 'pre', 'code', 'br', 'hr']);
 function workflowPath(tab) {
   if (!WORKFLOW_TABS.has(tab)) throw new Error('Tab tài liệu không hợp lệ.');
-  return path.join(__dirname, 'doc', 'workflows', `${tab}.html`);
+  return path.join(__dirname, 'src', 'workflows', `${tab}.html`);
 }
 function workflowRevision(html) {
   return require('crypto').createHash('sha256').update(html).digest('hex');
@@ -68,7 +68,7 @@ ipcMain.handle('save-workflow-document', (event, { tab, revision, nodes } = {}) 
     const current = fs.readFileSync(file, 'utf8');
     if (revision !== workflowRevision(current)) return { conflict: true, error: 'Tài liệu đã thay đổi bên ngoài. Bản đang sửa được giữ; đóng và mở lại để đọc bản mới trước khi lưu.' };
     const body = workflowSerialize(nodes);
-    const html = `<!doctype html>\n<html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="../workflows.css"><title>Luồng hoạt động</title></head><body>\n${body}\n</body></html>\n`;
+    const html = `<!doctype html>\n<html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="workflows.css"><title>Luồng hoạt động</title></head><body>\n${body}\n</body></html>\n`;
     const backupDir = path.join(app.getPath('userData'), 'workflow-backups');
     fs.mkdirSync(backupDir, { recursive: true });
     fs.writeFileSync(path.join(backupDir, `${tab}.html`), current, 'utf8');

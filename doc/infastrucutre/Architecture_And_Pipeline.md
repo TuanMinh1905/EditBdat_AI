@@ -3,7 +3,7 @@
 > Tài liệu này chỉ nói về **cách bạn sử dụng Tool từng bước** để làm ra một video: đầu vào cần chuẩn bị gì, mỗi bước bấm ở đâu, và đầu ra nhận được file gì. Không nói về code.
 >
 > - **Cập nhật:** `2026-12-14`
-> - **Tóm tắt hệ thống:** [doc/official/Summary.md](../official/Summary.md)
+> - **Tóm tắt hệ thống:** [doc/Summary.md](../Summary.md)
 
 ---
 

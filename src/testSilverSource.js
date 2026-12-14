@@ -79,7 +79,7 @@ test('sidebar places Silver Source between Gợi ý Source - Animation and Gold 
 test('workflow help, main IPC and preload expose Silver Source and Gold Source names', () => {
   assert.match(workflowHelp, /'silver-source':\s*'Silver Source'/);
   assert.match(workflowHelp, /'clip-splitter':\s*'Gold Source'/);
-  assert.ok(existsSync(path.join(rootDir, 'doc', 'workflows', 'silver-source.html')));
+  assert.ok(existsSync(path.join(rootDir, 'src', 'workflows', 'silver-source.html')));
   assert.match(mainJs, /WORKFLOW_TABS\s*=\s*new Set\([^)]*'silver-source'/);
   assert.match(mainJs, /ipcMain\.handle\('silver-source-load'/);
   assert.match(preloadJs, /silverSourceLoad:/);
