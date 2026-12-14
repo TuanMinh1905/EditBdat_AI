@@ -132,3 +132,44 @@
     </tr>
   </tbody>
 </table>
+
+---
+
+## ITIO - Step 2 : Phân loại Source
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th colspan="2" align="left">1. ISSUE — Vấn đề cần giải quyết</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="2" valign="top">
+        <ul>
+          <li><strong>Object là từng đoạn/câu thoại</strong> đã được phân tách sẵn ở Step 1.</li>
+          <li><strong>Dựa vào các quy luật, quy tắc và kho ví dụ đã train</strong> (<code>source_style_rules.txt</code>, kho ví dụ và 5 bảng phân loại) để tránh AI đưa ra kết quả quá màu mè hoặc quá tệ — bám sát gu dựng mong muốn nhất có thể.</li>
+          <li><strong>Điền đầy đủ 7 thuộc tính vào từng Object</strong> rồi xuất ra file <code>2_CSV_PhanLoaiSource.csv</code>.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th width="44%" align="left">2. INPUT</th>
+      <th width="56%" align="left">3. TARGET OUTPUT</th>
+    </tr>
+    <tr>
+      <td valign="top">
+        <ul>
+          <li><strong>Các Object câu thoại đang bị bỏ trống thuộc tính</strong> từ file <code>1_CSV_Timeline.csv</code> của Step 1 (mới chỉ có mốc thời gian và lời thoại).</li>
+          <li><strong>Bộ quy tắc &amp; dữ liệu đã train:</strong> quy tắc phong cách (<code>source_style_rules.txt</code>), kho ví dụ đã dạy AI và 5 bảng phân loại (Source, Element, Animation, BGM, SFX).</li>
+        </ul>
+      </td>
+      <td valign="top">
+        <ul>
+          <li><strong>1 file CSV đã điền đầy đủ các thuộc tính cho từng Object:</strong> <code>2_CSV_PhanLoaiSource.csv</code> (hỗ trợ xuất nháp <code>_Nhap.csv</code> nếu tạm dừng giữa chừng).</li>
+          <li>Mỗi Object câu thoại đã có đủ: <strong>Source hình</strong>, <strong>Lớp phủ Design &amp; Tách nền (<code>si</code>)</strong>, <strong>Animation</strong>, <strong>Nhạc nền (BGM)</strong>, <strong>SFX</strong> và <strong>Ngữ cảnh lịch sử</strong> (cầu thủ, đội bóng, thời điểm, sự kiện); cảnh quá khó được đánh dấu để làm tay.</li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
