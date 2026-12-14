@@ -10,7 +10,12 @@
 
 ## 1. Trạng thái mới nhất (2026-12-14)
 
-- **Task mới nhất — Đồng bộ thư mục `doc/infastrucutre/` lên GitHub (`2026-12-14`):**
+- **Task mới nhất — Viết phần 1 `Overview.md`: Khung `Input — Target Output — Object` (`2026-12-14`):**
+  - Theo yêu cầu của user (cùng xây dựng từng phần file `Overview.md`), đã lưu ảnh đầu vào của user vào `doc/infastrucutre/images/input_files.png` và tạo khung đầu tiên trong [doc/infastrucutre/Overview.md](infastrucutre/Overview.md) gồm 3 khối: `1. INPUT` (kịch bản `.docx`, giọng đọc `.MP3`, phụ đề `.srt` kèm ảnh minh họa), `2. TARGET OUTPUT` (file `.xml` Premiere Pro với tỷ lệ hoàn thiện ~70%–80% + Marker vàng cho phần còn lại, giảm ít nhất 50% thời gian dựng) và `3. OBJECT` (đối tượng trung tâm "1 Clip A" với 7 thuộc tính).
+  - Cập nhật cây thư mục trong [.agents/AGENTS.md](../.agents/AGENTS.md) để ghi nhận `doc/infastrucutre/images/`. Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
+  - **Bước tiếp theo:** Chờ user xem khung `Input — Target Output — Object`, góp ý chỉnh sửa (nếu cần) rồi tiếp tục xây dựng phần tiếp theo của `Overview.md`.
+
+- **Task trước đó — Đồng bộ thư mục `doc/infastrucutre/` lên GitHub (`2026-12-14`):**
   - Theo yêu cầu của user, đã đưa file `doc/infastrucutre/EditBdat_AI_Visual_Workflow.pdf` lên GitHub và commit xóa `doc/infastrucutre/Architecture_And_Pipeline.md` (do user đã xóa ở máy local), đồng thời cập nhật cây thư mục và lịch sử trong [.agents/AGENTS.md](../.agents/AGENTS.md).
   - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
 

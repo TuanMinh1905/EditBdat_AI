@@ -71,7 +71,8 @@ Code_AI/
     ├── Summary.md                   # Summary chính thức hệ thống (bắt buộc cập nhật sau mỗi task)
     ├── infastrucutre/
     │   ├── Overview.md                       # Tổng quan Project cho user đọc nhanh sau thời gian dài
-    │   └── EditBdat_AI_Visual_Workflow.pdf   # Sơ đồ trực quan quy trình làm việc của user
+    │   ├── EditBdat_AI_Visual_Workflow.pdf   # Sơ đồ trực quan quy trình làm việc của user
+    │   └── images/                           # Ảnh minh họa nhúng trong Overview.md
     └── issue_target/                # Tài liệu nháp, log lịch sử và ghi chú vấn đề cũ
 ```
 
