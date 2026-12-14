@@ -97,11 +97,22 @@
 <table width="100%">
   <thead>
     <tr>
-      <th width="44%" align="left">1. INPUT</th>
-      <th width="56%" align="left">2. TARGET OUTPUT</th>
+      <th colspan="2" align="left">1. ISSUE — Vấn đề cần giải quyết</th>
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td colspan="2" valign="top">
+        <ul>
+          <li><strong>Đánh dấu Mark cho từng đoạn hội thoại</strong> trên timeline giọng đọc.</li>
+          <li><strong>Để mỗi đoạn hội thoại trở thành 1 Object (Clip A)</strong> chứa đủ 7 thuộc tính ở khung Project phía trên — làm đơn vị chuẩn cho các bước phân loại và dựng tự động tiếp theo.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th width="44%" align="left">2. INPUT</th>
+      <th width="56%" align="left">3. TARGET OUTPUT</th>
+    </tr>
     <tr>
       <td valign="top">
         <p><img src="images/input_files.png" alt="3 file dau vao: Kich ban Word, Voice MP3, Phu de SRT" width="260" /></p>

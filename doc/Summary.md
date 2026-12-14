@@ -10,7 +10,12 @@
 
 ## 1. Trạng thái mới nhất (2026-12-14)
 
-- **Task mới nhất — Bổ sung khung `ITIO - Step 1 : Đặt Mark phân loại lời thoại` vào `Overview.md` (`2026-12-14`):**
+- **Task mới nhất — Bổ sung khung `1. ISSUE` cho `ITIO - Step 1` trong `Overview.md` (`2026-12-14`):**
+  - Theo yêu cầu của user, đã thêm khối `1. ISSUE — Vấn đề cần giải quyết` vào đầu khung `ITIO - Step 1 : Đặt Mark phân loại lời thoại` trong [doc/infastrucutre/Overview.md](infastrucutre/Overview.md) (nội dung: đánh dấu Mark cho từng đoạn hội thoại để mỗi đoạn trở thành 1 Object Clip A chứa đủ 7 thuộc tính).
+  - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
+  - **Bước tiếp theo:** Chờ user xem lại Step 1, bổ sung thêm mục tiếp theo (nếu cần) hoặc chuyển sang Step 2.
+
+- **Task trước đó — Bổ sung khung `ITIO - Step 1 : Đặt Mark phân loại lời thoại` vào `Overview.md` (`2026-12-14`):**
   - Theo yêu cầu của user, đã lưu ảnh thành phẩm timeline Premiere Pro gắn sẵn Marker màu phân loại vào `doc/infastrucutre/images/step1_target_output.png` và thêm khung `ITIO - Step 1 : Đặt Mark phân loại lời thoại` (gồm `1. INPUT` giống khung Project và `2. TARGET OUTPUT` kèm ảnh thành phẩm) ngay bên dưới khung đầu tiên trong [doc/infastrucutre/Overview.md](infastrucutre/Overview.md).
   - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
   - **Bước tiếp theo:** Chờ user xem khung Step 1, góp ý chỉnh sửa (nếu cần) hoặc chuyển sang phần/step tiếp theo của `Overview.md`.
