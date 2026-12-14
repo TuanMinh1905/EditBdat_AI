@@ -10,7 +10,13 @@
 
 ## 1. Trạng thái mới nhất (2026-12-14)
 
-- **Task mới nhất — Di chuyển `doc/workflows/` sang `src/workflows/` (`2026-12-14`):**
+- **Task mới nhất — Tạo file `doc/infastrucutre/Overview.md` bản v1 (`2026-12-14`):**
+  - User yêu cầu cùng từng bước tạo và cập nhật file `Overview` đặt trong thư mục `doc/infastrucutre/` để sau một thời gian dài quay lại, mở file này ra là hiểu nhanh Project là gì và làm như thế nào.
+  - Đã tạo mới [doc/infastrucutre/Overview.md](infastrucutre/Overview.md) (bản `v1` gồm 7 phần: bức tranh 30 giây & Target, tư duy trung tâm Clip A & nguyên tắc chống bịa hình, sơ đồ + bảng quy trình 6 trạm, bản đồ 7 Tab & thư mục `D:\Edit SofaZone`, checklist Quick Start, chỉ mục tài liệu liên quan và checklist mở rộng từng bước), cập nhật mục 2 & mục 9 trong [.agents/AGENTS.md](../.agents/AGENTS.md) và cập nhật `doc/Summary.md`.
+  - **Kiểm tra & Giới hạn:** Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python; đã kiểm tra cú pháp Mermaid (tuân thủ quy tắc lỗi #23), kiểm tra tồn tại các file liên kết nội bộ và chạy `git diff --check`.
+  - **Bước tiếp theo:** Cùng user rà soát, góp ý và tinh chỉnh từng bước nội dung `doc/infastrucutre/Overview.md` (ví dụ bổ sung vòng đời thực tế của 1 Clip A, tinh chỉnh độ chi tiết và cập nhật sau Vòng 1).
+
+- **Task trước đó — Di chuyển `doc/workflows/` sang `src/workflows/` (`2026-12-14`):**
   - User yêu cầu di chuyển thư mục `workflows` ra khỏi `doc/` để thư mục `doc/` chỉ dùng lưu file Markdown ghi chú của user.
   - Đã di chuyển toàn bộ 8 file HTML (`overview.html` + 7 file `{tab}.html`) và `workflows.css` sang `src/workflows/`, cập nhật thẻ stylesheet trong 8 file HTML từ `../workflows.css` thành `workflows.css`, xóa thư mục `doc/workflows/`, cập nhật `main.js` (`workflowPath` + `save-workflow-document`), `src/testSilverSource.js`, `src/testWorkflowHelp.js`, `.agents/AGENTS.md` và đồng bộ đường dẫn `doc/Summary.md` (do user đã dời file Summary ra `doc/Summary.md`).
   - **Kiểm tra:** `node --check main.js`, `preload.js`, `src/workflowHelp.js`, `src/renderer.js` đều đạt; `node --test src/testWorkflowHelp.js src/testSilverSource.js src/testApiKeySettings.js src/testAssetPreviewLoading.js src/testAssetVerification.js src/testBackendStartup.js src/testSourceSuggester.js` đạt **88 test pass, 1 smoke bỏ qua, 0 lỗi**. Xác nhận `doc/` không còn `workflows/` hay `workflows.css`. Chưa mở trực tiếp cửa sổ Electron GUI thật.

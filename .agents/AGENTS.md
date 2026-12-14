@@ -70,6 +70,7 @@ Code_AI/
 └── doc/                             # Tài liệu, ghi chú Markdown của user
     ├── Summary.md                   # Summary chính thức hệ thống (bắt buộc cập nhật sau mỗi task)
     ├── infastrucutre/
+    │   ├── Overview.md                   # Tổng quan Project cho user đọc nhanh sau thời gian dài
     │   └── Architecture_And_Pipeline.md  # Sơ đồ quy trình vận hành Input → Output
     └── issue_target/                # Tài liệu nháp, log lịch sử và ghi chú vấn đề cũ
 ```
@@ -345,6 +346,8 @@ try {
 ---
 
 ## 9. Lịch sử thay đổi Rule
+
+Ngày 14/12/2026 (bổ sung Overview): tạo tài liệu [Overview.md](../doc/infastrucutre/Overview.md) (bản v1) trong `doc/infastrucutre/` theo yêu cầu user để đọc nhanh sau thời gian dài hiểu ngay Project là gì và vận hành thế nào; cập nhật mục 2 và mục 9 trong `.agents/AGENTS.md`.
 
 Ngày 14/12/2026 (di chuyển workflows): theo yêu cầu của user giữ thư mục `doc/` chỉ chứa ghi chú Markdown, đã di chuyển toàn bộ `doc/workflows/` và `doc/workflows.css` sang `src/workflows/` (cập nhật đường dẫn trong `main.js`, `src/workflows/*.html`, `src/testSilverSource.js`, `src/testWorkflowHelp.js`) và đồng bộ đường dẫn `doc/Summary.md`.
 
