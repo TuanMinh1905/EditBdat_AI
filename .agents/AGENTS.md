@@ -70,8 +70,8 @@ Code_AI/
 └── doc/                             # Tài liệu, ghi chú Markdown của user
     ├── Summary.md                   # Summary chính thức hệ thống (bắt buộc cập nhật sau mỗi task)
     ├── infastrucutre/
-    │   ├── Overview.md                   # Tổng quan Project cho user đọc nhanh sau thời gian dài
-    │   └── Architecture_And_Pipeline.md  # Sơ đồ quy trình vận hành Input → Output
+    │   ├── Overview.md                       # Tổng quan Project cho user đọc nhanh sau thời gian dài
+    │   └── EditBdat_AI_Visual_Workflow.pdf   # Sơ đồ trực quan quy trình làm việc của user
     └── issue_target/                # Tài liệu nháp, log lịch sử và ghi chú vấn đề cũ
 ```
 
@@ -346,6 +346,8 @@ try {
 ---
 
 ## 9. Lịch sử thay đổi Rule
+
+Ngày 14/12/2026 (đồng bộ `doc/infastrucutre/`): theo yêu cầu của user, đưa `EditBdat_AI_Visual_Workflow.pdf` vào kho và xác nhận xóa `Architecture_And_Pipeline.md`; cập nhật cây thư mục ở mục 2 của `.agents/AGENTS.md`.
 
 Ngày 14/12/2026 (bổ sung Overview): tạo tài liệu [Overview.md](../doc/infastrucutre/Overview.md) (bản v1) trong `doc/infastrucutre/` theo yêu cầu user để đọc nhanh sau thời gian dài hiểu ngay Project là gì và vận hành thế nào; cập nhật mục 2 và mục 9 trong `.agents/AGENTS.md`.
 

@@ -10,7 +10,11 @@
 
 ## 1. Trạng thái mới nhất (2026-12-14)
 
-- **Task mới nhất — Xóa trắng `doc/infastrucutre/Overview.md` để viết từng phần cùng user (`2026-12-14`):**
+- **Task mới nhất — Đồng bộ thư mục `doc/infastrucutre/` lên GitHub (`2026-12-14`):**
+  - Theo yêu cầu của user, đã đưa file `doc/infastrucutre/EditBdat_AI_Visual_Workflow.pdf` lên GitHub và commit xóa `doc/infastrucutre/Architecture_And_Pipeline.md` (do user đã xóa ở máy local), đồng thời cập nhật cây thư mục và lịch sử trong [.agents/AGENTS.md](../.agents/AGENTS.md).
+  - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
+
+- **Task trước đó — Xóa trắng `doc/infastrucutre/Overview.md` để viết từng phần cùng user (`2026-12-14`):**
   - Theo yêu cầu của user (muốn cùng viết và cập nhật từng phần thay vì AI tự viết sẵn toàn bộ), đã xóa trắng toàn bộ nội dung trong [doc/infastrucutre/Overview.md](infastrucutre/Overview.md) để giữ file trống sẵn sàng trong `doc/infastrucutre/`.
   - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
   - **Bước tiếp theo:** Chờ user chỉ định phần đầu tiên để cùng xây dựng nội dung `doc/infastrucutre/Overview.md` (có thể chèn kèm hình ảnh nếu cần).
