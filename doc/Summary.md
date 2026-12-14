@@ -10,7 +10,13 @@
 
 ## 1. Trạng thái mới nhất (2026-12-14)
 
-- **Task mới nhất — Bổ sung ảnh minh họa Target Output cho `ITIO - Step 2` trong `Overview.md` (`2026-12-14`):**
+- **Task mới nhất — Tạo bản song song `Overview_Detail.md` và thêm quy tắc #19 (`2026-12-14`):**
+  - Theo yêu cầu của user, đã tạo [doc/infastrucutre/Overview_Detail.md](infastrucutre/Overview_Detail.md) sao y chang [doc/infastrucutre/Overview.md](infastrucutre/Overview.md) (1 file để user tự rút gọn đọc nhanh, 1 file giữ nguyên bản đầy đủ để tra cứu chi tiết khi cần).
+  - Đã thêm quy tắc **#19** vào [.agents/AGENTS.md](../.agents/AGENTS.md) (cùng cập nhật mục 2 và mục 9): mọi bổ sung mới cho Overview phải ghi y chang vào cả 2 file và tuyệt đối không ghi đè những đoạn user đã rút gọn trong `Overview.md`.
+  - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
+  - **Bước tiếp theo:** Sẵn sàng viết phần/step tiếp theo của Overview đồng thời vào cả `Overview.md` và `Overview_Detail.md`.
+
+- **Task trước đó — Bổ sung ảnh minh họa Target Output cho `ITIO - Step 2` trong `Overview.md` (`2026-12-14`):**
   - Theo yêu cầu của user, đã lưu ảnh minh họa 1 Object trong `2_CSV_PhanLoaiSource.csv` vào `doc/infastrucutre/images/step2_target_output.jpg` và chèn vào cột `3. TARGET OUTPUT` của khung `ITIO - Step 2 : Phân loại Source` trong [doc/infastrucutre/Overview.md](infastrucutre/Overview.md).
   - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
   - **Bước tiếp theo:** Chờ user xem lại khung Step 2, góp ý chỉnh sửa (nếu cần) hoặc chuyển sang Step 3.

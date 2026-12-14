@@ -70,9 +70,10 @@ Code_AI/
 └── doc/                             # Tài liệu, ghi chú Markdown của user
     ├── Summary.md                   # Summary chính thức hệ thống (bắt buộc cập nhật sau mỗi task)
     ├── infastrucutre/
-    │   ├── Overview.md                       # Tổng quan Project cho user đọc nhanh sau thời gian dài
+    │   ├── Overview.md                       # Tổng quan Project (bản user tự rút gọn để đọc nhanh)
+    │   ├── Overview_Detail.md                # Tổng quan Project (bản chi tiết đầy đủ song song với Overview.md)
     │   ├── EditBdat_AI_Visual_Workflow.pdf   # Sơ đồ trực quan quy trình làm việc của user
-    │   └── images/                           # Ảnh minh họa nhúng trong Overview.md
+    │   └── images/                           # Ảnh minh họa nhúng trong Overview.md và Overview_Detail.md
     └── issue_target/                # Tài liệu nháp, log lịch sử và ghi chú vấn đề cũ
 ```
 
@@ -343,10 +344,17 @@ try {
     - Nếu comment đó nằm trong file hoặc đoạn code **buộc phải xóa để thay bằng code mới**, AI **PHẢI dừng lại hỏi ý kiến user trước** khi xóa hoặc di dời comment đó.
 18. **Tạo và luôn cập nhật Rule code (`.agents/AGENTS.md`):**
     - Sau mỗi task quan trọng có thay đổi cấu trúc thư mục, pattern kỹ thuật, lỗi mới gặp hoặc quy ước vận hành, **BẮT BUỘC** cập nhật `.agents/AGENTS.md` (mục 2, 7, 8, 9) để các task sau luôn tuân thủ đúng chuẩn chung, không làm loãng hay loạn hệ thống.
+19. **Luôn duy trì và ghi song song 2 file Overview (`Overview.md` & `Overview_Detail.md`) trong `doc/infastrucutre/`:**
+    - `doc/infastrucutre/Overview.md`: bản để user tự rút ngắn/chỉnh sửa theo ý hiểu để đọc nhanh.
+    - `doc/infastrucutre/Overview_Detail.md`: bản đầy đủ giữ nguyên chi tiết để phòng khi cần đọc kỹ lại các đoạn đã rút ngắn ở `Overview.md`.
+    - Mỗi khi bổ sung phần mới cho Overview, **BẮT BUỘC ghi y chang nội dung mới vào cả 2 file**.
+    - **KHÔNG tự ý ghi đè hoặc khôi phục lại** những đoạn cũ mà user đã rút gọn trong `Overview.md` — chỉ nối thêm hoặc sửa đúng phần đang làm.
 
 ---
 
 ## 9. Lịch sử thay đổi Rule
+
+Ngày 14/12/2026 (quy tắc #19 — song song 2 file Overview): tạo `doc/infastrucutre/Overview_Detail.md` làm bản sao đầy đủ song song với `doc/infastrucutre/Overview.md`, và bổ sung quy tắc #19 bắt buộc mọi phần mới của Overview phải được ghi y chang vào cả 2 file mà không ghi đè các đoạn user đã rút gọn trong `Overview.md`.
 
 Ngày 14/12/2026 (đồng bộ `doc/infastrucutre/`): theo yêu cầu của user, đưa `EditBdat_AI_Visual_Workflow.pdf` vào kho và xác nhận xóa `Architecture_And_Pipeline.md`; cập nhật cây thư mục ở mục 2 của `.agents/AGENTS.md`.
 
