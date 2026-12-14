@@ -1,6 +1,6 @@
 # AE AI Tool (SofaZone) — Tổng Quan Dự Án
 
-## Khung Định Hình Dự Án: Input — Target Output — Object
+## ITIO (Issue -> Target Output -> Input -> Object ) - Project 
 
 <table width="100%">
   <thead>
@@ -84,6 +84,39 @@
             </tr>
           </tbody>
         </table>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+---
+
+## ITIO - Step 1 : Đặt Mark phân loại lời thoại
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="44%" align="left">1. INPUT</th>
+      <th width="56%" align="left">2. TARGET OUTPUT</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td valign="top">
+        <p><img src="images/input_files.png" alt="3 file dau vao: Kich ban Word, Voice MP3, Phu de SRT" width="260" /></p>
+        <ul>
+          <li><code>.docx</code> — <strong>Kịch bản phân tích</strong> (<code>BUSQUETS – XAVI – INIESTA.docx</code>).</li>
+          <li><code>.MP3</code> — <strong>File giọng đọc chính</strong> (<code>Voice_Capcut.MP3</code>).</li>
+          <li><code>.srt</code> — <strong>File phụ đề có timecode</strong> (<code>Voice_Capcut.srt</code>).</li>
+        </ul>
+      </td>
+      <td valign="top">
+        <ul>
+          <li><strong>1 file đã thực hiện chia sẵn timeline</strong> theo từng đoạn, câu, ý kèm mốc thời gian (<code>1_CSV_Timeline.csv</code> gồm <code>doan, cau, y, start, text</code> — làm dữ liệu chuẩn để phân loại và gắn mốc lên timeline).</li>
+          <li><strong>Add file vào Premiere Pro ra thành phẩm như ảnh:</strong> toàn bộ file giọng đọc được cắm sẵn các <strong>Marker màu phân loại</strong> dọc thước thời gian (tách rõ ranh giới từng đoạn/câu/ý) mà không phải tự nghe và đặt tay từng mốc.</li>
+        </ul>
+        <p><img src="images/step1_target_output.png" alt="Thanh pham Timeline Premiere Pro da cam san Marker mau phan loai loi thoai" width="440" /></p>
       </td>
     </tr>
   </tbody>

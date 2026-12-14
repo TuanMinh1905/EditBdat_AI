@@ -10,7 +10,12 @@
 
 ## 1. Trạng thái mới nhất (2026-12-14)
 
-- **Task mới nhất — Viết phần 1 `Overview.md`: Khung `Input — Target Output — Object` (`2026-12-14`):**
+- **Task mới nhất — Bổ sung khung `ITIO - Step 1 : Đặt Mark phân loại lời thoại` vào `Overview.md` (`2026-12-14`):**
+  - Theo yêu cầu của user, đã lưu ảnh thành phẩm timeline Premiere Pro gắn sẵn Marker màu phân loại vào `doc/infastrucutre/images/step1_target_output.png` và thêm khung `ITIO - Step 1 : Đặt Mark phân loại lời thoại` (gồm `1. INPUT` giống khung Project và `2. TARGET OUTPUT` kèm ảnh thành phẩm) ngay bên dưới khung đầu tiên trong [doc/infastrucutre/Overview.md](infastrucutre/Overview.md).
+  - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
+  - **Bước tiếp theo:** Chờ user xem khung Step 1, góp ý chỉnh sửa (nếu cần) hoặc chuyển sang phần/step tiếp theo của `Overview.md`.
+
+- **Task trước đó — Viết phần 1 `Overview.md`: Khung `Input — Target Output — Object` (`2026-12-14`):**
   - Theo yêu cầu của user (cùng xây dựng từng phần file `Overview.md`), đã lưu ảnh đầu vào của user vào `doc/infastrucutre/images/input_files.png` và tạo khung đầu tiên trong [doc/infastrucutre/Overview.md](infastrucutre/Overview.md) gồm 3 khối: `1. INPUT` (kịch bản `.docx`, giọng đọc `.MP3`, phụ đề `.srt` kèm ảnh minh họa), `2. TARGET OUTPUT` (file `.xml` Premiere Pro với tỷ lệ hoàn thiện ~70%–80% + Marker vàng cho phần còn lại, giảm ít nhất 50% thời gian dựng) và `3. OBJECT` (đối tượng trung tâm "1 Clip A" với 7 thuộc tính).
   - Cập nhật cây thư mục trong [.agents/AGENTS.md](../.agents/AGENTS.md) để ghi nhận `doc/infastrucutre/images/`. Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
   - **Bước tiếp theo:** Chờ user xem khung `Input — Target Output — Object`, góp ý chỉnh sửa (nếu cần) rồi tiếp tục xây dựng phần tiếp theo của `Overview.md`.
