@@ -10,7 +10,12 @@
 
 ## 1. Trạng thái mới nhất (2026-12-14)
 
-- **Task mới nhất — Bổ sung khung `ITIO - Step 2 : Phân loại Source` vào `Overview.md` (`2026-12-14`):**
+- **Task mới nhất — Bổ sung ảnh minh họa Target Output cho `ITIO - Step 2` trong `Overview.md` (`2026-12-14`):**
+  - Theo yêu cầu của user, đã lưu ảnh minh họa 1 Object trong `2_CSV_PhanLoaiSource.csv` vào `doc/infastrucutre/images/step2_target_output.jpg` và chèn vào cột `3. TARGET OUTPUT` của khung `ITIO - Step 2 : Phân loại Source` trong [doc/infastrucutre/Overview.md](infastrucutre/Overview.md).
+  - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
+  - **Bước tiếp theo:** Chờ user xem lại khung Step 2, góp ý chỉnh sửa (nếu cần) hoặc chuyển sang Step 3.
+
+- **Task trước đó — Bổ sung khung `ITIO - Step 2 : Phân loại Source` vào `Overview.md` (`2026-12-14`):**
   - Theo yêu cầu của user, đã thêm khung `ITIO - Step 2 : Phân loại Source` vào [doc/infastrucutre/Overview.md](infastrucutre/Overview.md) theo đúng cấu trúc `1. ISSUE`, `2. INPUT` (các Object câu thoại còn trống thuộc tính + quy tắc/dữ liệu đã train) và `3. TARGET OUTPUT` (file `2_CSV_PhanLoaiSource.csv` điền đầy 7 thuộc tính).
   - Không sửa code ứng dụng hay giao diện nên không cập nhật `src/workflows/*.html` / `WORKFLOW_CONTAINER_RULES` và không chạy lại bộ test JS/Python.
   - **Bước tiếp theo:** Chờ user xem khung Step 2, bổ sung ảnh/chỉnh sửa (nếu cần) hoặc chuyển sang Step 3.

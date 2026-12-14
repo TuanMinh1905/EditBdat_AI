@@ -169,6 +169,7 @@
           <li><strong>1 file CSV đã điền đầy đủ các thuộc tính cho từng Object:</strong> <code>2_CSV_PhanLoaiSource.csv</code> (hỗ trợ xuất nháp <code>_Nhap.csv</code> nếu tạm dừng giữa chừng).</li>
           <li>Mỗi Object câu thoại đã có đủ: <strong>Source hình</strong>, <strong>Lớp phủ Design &amp; Tách nền (<code>si</code>)</strong>, <strong>Animation</strong>, <strong>Nhạc nền (BGM)</strong>, <strong>SFX</strong> và <strong>Ngữ cảnh lịch sử</strong> (cầu thủ, đội bóng, thời điểm, sự kiện); cảnh quá khó được đánh dấu để làm tay.</li>
         </ul>
+        <p><img src="images/step2_target_output.jpg" alt="Bieu dien 1 Object trong file 2_CSV_PhanLoaiSource.csv gom thong tin goc va 7 thuoc tinh" width="320" /></p>
       </td>
     </tr>
   </tbody>
